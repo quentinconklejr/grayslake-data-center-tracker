@@ -10,6 +10,33 @@
  */
 export const updates = [
   {
+    date: '2026-12-01',
+    kind: 'added',
+    title: 'Added to the timeline: the November 6 hearing on the Village’s motion to dismiss',
+    description:
+      'A timeline entry dated November 6, 2026 gives the Village’s statement that the court heard arguments on its motion to dismiss the lawsuit and that the judge will issue a written ruling by December 30. The Village is a defendant; the entry is attributed to it. The Deal page and the lawsuit line on the Actions page now carry the same status.',
+    link: '/timeline',
+    linkLabel: 'See the timeline',
+  },
+  {
+    date: '2026-12-01',
+    kind: 'added',
+    title: 'Added to the timeline: Village announces a permit for the second facility',
+    description:
+      'A timeline entry dated November 23, 2026 cites the Village press release announcing a building permit for the second facility, which it describes as 456,270 square feet. The release does not say when the permit was issued.',
+    link: '/timeline',
+    linkLabel: 'See the timeline',
+  },
+  {
+    date: '2026-12-01',
+    kind: 'added',
+    title: 'Added: the Mayor’s newsletter statements on the Village’s share of campus revenue',
+    description:
+      'Two timeline entries, dated October 29 and November 25, 2026, quote the Mayor’s columns in the November and December Village newsletters: that the Board has allocated 50% of new campus revenue to resident affordability relief, estimated at up to about $2,000 per household a year at full build-out, and that campus connection fees are projected at up to $800,000 next fiscal year. Both are attributed to the Mayor. The Deal page lists them under the revenue claims.',
+    link: '/agreement#revenue-claims',
+    linkLabel: 'See the Deal page',
+  },
+  {
     date: '2026-10-06',
     kind: 'corrected',
     title: 'Capitol News Illinois article dated May 9, 2026',

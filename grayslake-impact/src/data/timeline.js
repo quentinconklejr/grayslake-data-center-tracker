@@ -183,4 +183,41 @@ export const timelineEvents = [
     category: "policy",
     sourceKey: "scannerMoratorium2026",
   },
+  {
+    // Dated to the newsletter's posting. "Allocated" is the Mayor's word; no
+    // source gives the date of a Board action, so the title reports the column.
+    date: "2026-10-29",
+    title: "Mayor’s newsletter column says the Board has allocated half of new campus revenue to resident relief",
+    description:
+      "In her column in the Village’s November 2026 newsletter, Mayor Elizabeth Davies wrote that “the Village Board has allocated 50% of all new revenue from the data center campus directly to resident affordability relief.” She wrote that the Village is “finalizing the distribution mechanisms which may include direct payments, bill credits, or fee reductions,” and that “Current estimates indicate up to approximately $2,000 per household annually if the campus is fully built.” The column does not give the date of a Board vote, and this site has not found a Board resolution or ordinance making the allocation. The $2,000 figure is the Village’s estimate.",
+    category: "policy",
+    sourceKey: "villageNewsletterNov2026",
+  },
+  {
+    // The Village is a defendant: everything here is its account, attributed.
+    date: "2026-11-06",
+    title: "Court hears the Village’s motion to dismiss; Village says a ruling is due by December 30",
+    description:
+      "According to a Village of Grayslake statement, “the Lake County Circuit Court heard arguments on the Village’s motion to dismiss the lawsuit challenging the approval of the data center campus,” and the judge said she “will take the arguments under advisement and will issue a written ruling by December 30th.” The Village, a defendant in Case No. 2026CH00000171, said: “We remain confident that the Village Board acted within its authority and followed every required step in approving the project.” This site has not seen the motion or the court docket, and had found no ruling as of December 1, 2026.",
+    category: "legal",
+    sourceKey: "villagePressRelease1106_2026",
+  },
+  {
+    // "Announces": the release is dated Nov 23 but does not say when the
+    // permit was issued.
+    date: "2026-11-23",
+    title: "Village announces building permit for the second facility",
+    description:
+      "The Village of Grayslake announced that it “has issued a building permit for the second facility at the T5 campus within the Cornerstone property along Peterson Road,” describing it as a “456,270-square-foot facility.” The release does not give the date the permit was issued, and the permit itself has not been published.",
+    category: "construction",
+    sourceKey: "villagePressRelease1123_2026",
+  },
+  {
+    date: "2026-11-25",
+    title: "Mayor’s newsletter column projects up to $800,000 in campus connection fees next fiscal year",
+    description:
+      "In her column in the Village’s December 2026 newsletter, Mayor Davies wrote that “Connection fees in the coming fiscal year from the Cornerstone data center campus are projected to generate up to $800,000 for our Water and Sewer Capital Project Fund, allowing the Board to dedicate these dollars toward needed water and infrastructure projects in the north area of town.” This is a projection for one fiscal year. The column does not give the fee schedule or say how the figure was calculated.",
+    category: "policy",
+    sourceKey: "villageNewsletterDec2026",
+  },
 ];

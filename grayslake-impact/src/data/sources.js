@@ -401,4 +401,48 @@ export const sources = {
     note: "242 pages. Five ordinances, the special use permit agreements and amendments attached to them, the Lake County zoning verification letter, the 2005 Village-County intergovernmental agreement, and the site plans. Published in full on this site, split into one file per document, with every page citation linking to the page it refers to.",
     verified: "Sep 15, 2026",
   },
+  // Dec 1, 2026 update. The two newsletter entries are the Mayor's column
+  // ("From the Mayor", page 2), so claims from them are attributed to the
+  // Mayor, not stated as Village Board action. The two press releases are
+  // the PDFs linked from News Flash posts whose own text is only "Please see
+  // a press release from the Village of Grayslake here."; the posts are
+  // archived, the PDFs are not yet (no Wayback snapshot as of Dec 1, 2026).
+  villageNewsletterNov2026: {
+    category: "government",
+    title: "Grayslake Village Newsletter, November 2026",
+    publisher: "Village of Grayslake",
+    date: "Posted Oct. 29, 2026",
+    url: "https://www.villageofgrayslake.com/DocumentCenter/View/16258/November-2026",
+    archiveUrl: "https://web.archive.org/web/20261030205528/https://www.villageofgrayslake.com/DocumentCenter/View/16258/November-2026",
+    note: "5 pages. Cited for page 2, the Mayor's column (\"From the Mayor\", signed Mayor Elizabeth Davies).",
+    verified: "Dec 1, 2026",
+  },
+  villagePressRelease1106_2026: {
+    category: "government",
+    title: "Village of Grayslake Statement Regarding Lake County Circuit Court Hearing On November 6, 2026 (press release)",
+    publisher: "Village of Grayslake",
+    date: "November 6, 2026",
+    url: "https://www.villageofgrayslake.com/DocumentCenter/View/16310/Village-of-Grayslake-Statement-Regarding-Lake-County-Circuit-Court-Hearing-On-November-6-2026",
+    note: "One page. Linked from the Village News Flash post of the same title, November 6, 2026. The Village is a defendant in Case No. 2026CH00000171; this is its statement, not a court record.",
+    verified: "Dec 1, 2026",
+  },
+  villagePressRelease1123_2026: {
+    category: "government",
+    title: "Village of Grayslake Issues Permit for Second Building at Cornerstone's T5 Campus (press release)",
+    publisher: "Village of Grayslake",
+    date: "November 23, 2026",
+    url: "https://www.villageofgrayslake.com/DocumentCenter/View/16349/Building-2-Permit-Issued-11-23",
+    note: "Two pages. Linked from the Village News Flash post \"Village of Grayslake Press Release 11/23\". The permit itself has not been published.",
+    verified: "Dec 1, 2026",
+  },
+  villageNewsletterDec2026: {
+    category: "government",
+    title: "Grayslake Village Newsletter, December 2026",
+    publisher: "Village of Grayslake",
+    date: "Posted Nov. 25, 2026",
+    url: "https://www.villageofgrayslake.com/DocumentCenter/View/16375/December-2026",
+    archiveUrl: "https://web.archive.org/web/20261130075256/https://www.villageofgrayslake.com/DocumentCenter/View/16375/December-2026",
+    note: "5 pages. Cited for page 2, the Mayor's column (\"From the Mayor\", signed Mayor Davies).",
+    verified: "Dec 1, 2026",
+  },
 };
