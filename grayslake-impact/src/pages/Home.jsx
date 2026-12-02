@@ -33,10 +33,20 @@ const SECONDARY_STATS = [
   { label: 'Approved Max',   value: `${project.totalAcres} ac`,               note: 'Across five ordinances' },
 ]
 
+/*
+ * One card treatment for every figure on the page: a hairline box, the
+ * label, the value at one size, and its note directly beneath. Shared so the
+ * record figures, the key figures and the project figures stay the same size.
+ */
+const CARD = 'border border-rule-strong px-4 py-3'
+const CARD_LABEL = 'text-xs font-sans font-semibold text-ink-600'
+const CARD_VALUE = 'mt-1 text-2xl lg:text-[1.75rem] font-display text-ink-900 leading-tight tracking-tight'
+const CARD_NOTE = 'mt-2 text-sm font-sans text-ink-700 leading-snug'
+
 export default function Home() {
   return (
     <FootnoteProvider>
-      <Container size="wide" className="pt-8 sm:pt-10 space-y-10 sm:space-y-12">
+      <Container size="wide" className="pt-5 sm:pt-7 space-y-8 sm:space-y-10">
         <PageTitle
           title={pageMeta['/'].title}
           description={pageMeta['/'].description}
@@ -44,28 +54,26 @@ export default function Home() {
         />
 
         {/* ── Hero ─────────────────────────────────────────────────────
-            One h1, one subhead of one sentence, one verified-line. The
-            editorial choice is size and face — Fraunces at 4xl/5xl in a
-            reading measure, not extrabold Inter stretched across the
-            page. The verified-line stays in the data face so the date
+            One h1, one plain sentence saying where the site is, the
+            ordinance wording as a citation line, then the verified-line
+            and the map link on one row. The h1 measure is wide enough
+            for three lines on a desktop screen, so the figures below sit
+            higher. The verified-line stays in the data face so the date
             reads as a stamp, not as prose. */}
-        <header className="space-y-4 max-w-4xl">
-          <h1 className="text-4xl sm:text-5xl font-display text-ink-900 leading-[1.05] tracking-[-0.02em]">
+        <header className="max-w-5xl">
+          <h1 className="text-4xl sm:text-5xl font-display text-ink-900 leading-[1.02] tracking-[-0.02em]">
             T5 @ Chicago IV is an approved hyperscale data center under construction in Grayslake, Illinois.
           </h1>
-          <p className="text-lg sm:text-xl font-sans text-ink-700 leading-snug">
-            Farm fields at Peterson and Alleghany roads.
-          </p>
-          <SiteLocation className="text-base font-sans text-ink-700 leading-relaxed max-w-3xl" />
-          <p className="text-2xs font-mono text-ink-500 pt-1">
-            Every claim linked to its source &middot; Last updated {LAST_UPDATED}
-          </p>
-          <p>
+          <SiteLocation className="mt-3 text-lg sm:text-xl font-sans text-ink-700 leading-snug max-w-3xl" />
+          <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-1">
             <Link to="/map" className="inline-flex items-center gap-2 text-base font-sans font-semibold text-accent hover:text-accent-hover min-h-[44px]">
               See the site on the parcel map
               <span aria-hidden="true">→</span>
             </Link>
-          </p>
+            <p className="text-2xs font-mono text-ink-500">
+              Every claim linked to its source &middot; Last updated {LAST_UPDATED}
+            </p>
+          </div>
         </header>
 
 
@@ -76,35 +84,35 @@ export default function Home() {
             figures below it. No banner, no alert colour, nothing about
             the signature gap — that belongs on the ordinance pages,
             where the reader has the document in front of them. */}
-        <section aria-labelledby="records-block" className="border-t border-rule pt-6 sm:pt-8 pb-2">
-          <h2 id="records-block" className="text-2xl sm:text-3xl font-display text-ink-900 tracking-tight">
+        <section aria-labelledby="records-block" className="border-t border-rule pt-5 sm:pt-6">
+          <h2 id="records-block" className="text-2xl sm:text-3xl font-display text-ink-900 tracking-tight leading-tight">
             Read the approved ordinances and site plans
           </h2>
-          <p className="mt-2 text-base font-sans text-ink-700 leading-relaxed max-w-2xl">
+          <p className="mt-1.5 text-base font-sans text-ink-700 leading-relaxed max-w-2xl">
             The five Village ordinances that approved this campus, the agreements attached to them
             and the site plans, published in full. Every figure links to the page it came from.
           </p>
-          <dl className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-5">
-            <div>
-              <dt className="text-xs font-sans font-semibold text-ink-600">Land approved</dt>
-              <dd className="mt-1.5 text-2xl font-display text-ink-900 tracking-tight">
+          <dl className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            <div className={CARD}>
+              <dt className={CARD_LABEL}>Land approved</dt>
+              <dd className={CARD_VALUE}>
                 about {recordsTotals.acres.value} acres
               </dd>
             </div>
-            <div>
-              <dt className="text-xs font-sans font-semibold text-ink-600">Floor area allowed</dt>
-              <dd className="mt-1.5 text-2xl font-display text-ink-900 tracking-tight">
+            <div className={CARD}>
+              <dt className={CARD_LABEL}>Floor area allowed</dt>
+              <dd className={CARD_VALUE}>
                 up to {(recordsTotals.floorArea.value / 1_000_000).toFixed(2)} million sq ft
               </dd>
             </div>
-            <div>
-              <dt className="text-xs font-sans font-semibold text-ink-600">Ordinances passed</dt>
-              <dd className="mt-1.5 text-2xl font-display text-ink-900 tracking-tight">
+            <div className={CARD}>
+              <dt className={CARD_LABEL}>Ordinances passed</dt>
+              <dd className={CARD_VALUE}>
                 {recordsTotals.ordinances.value}, none opposed
               </dd>
             </div>
           </dl>
-          <p className="mt-6">
+          <p className="mt-2">
             <Link to="/records/t5" className="inline-flex items-center gap-2 text-base font-sans font-semibold text-accent hover:text-accent-hover min-h-[44px]">
               The {recordsPacket.pages}-page records packet
               <span aria-hidden="true">→</span>
@@ -112,103 +120,93 @@ export default function Home() {
           </p>
         </section>
 
-        {/* ── Permanent-jobs figure ────────────────────────────────────
-            The old design put this behind rounded-2xl + shadow-sm. The
-            editorial move is a rule above and below, a size-driven
-            figure, and the qualifier as ordinary prose beneath — so the
-            reader sees "up to 1,680" and the condition attached to it in
-            the same glance. Drop font-extrabold; Fraunces at this size
-            has plenty of weight on its own. */}
-        <section aria-labelledby="jobs-figure" className="border-t border-rule pt-6 sm:pt-8">
-          <p id="jobs-figure" className="text-sm font-sans font-semibold text-ink-900">
-            Permanent jobs (estimated max)
-          </p>
-          <p className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-2 leading-none">
-            <span className="text-xl sm:text-2xl font-sans text-ink-500">up to</span>
-            <AnimatedNumber
-              value={1680}
-              duration={0.8}
-              className="text-6xl sm:text-7xl font-display text-ink-900 tracking-[-0.03em]"
-            />
-          </p>
-          <p className="mt-5 text-base font-sans text-ink-700 leading-relaxed max-w-2xl">
-            Village FAQ estimate, conditional on all 10 million sq ft being built. Excludes construction jobs. Grayslake Mayor Elizabeth Davies cited 1,500 (Oct. 2025); T5 chief executive Pete Marin cited &ldquo;over 1,600&rdquo; (Jul. 2026).
-          </p>
-          <p className="mt-4">
-            <Link to="/project#jobs" className="inline-flex items-center text-sm font-sans font-semibold text-accent hover:text-accent-hover">
-              Full range on The Project →
-            </Link>
-          </p>
-        </section>
+        {/* ── Key figures ──────────────────────────────────────────────
+            Jobs and investment sit in one row of boxed cards, with every
+            figure at the same size as the record figures above, so no
+            single number dominates. Each caveat stays directly under its
+            own figure, inside its card.
 
-        {/* ── Investment figure — two contested numbers ────────────────
-            The most editorially sensitive block on the site. The whole
-            point is that $8.5B and $18B are two different people making
-            two different claims, not a range anyone calculated. The old
-            design fused them with a slate slash; this treatment gives
-            each figure its own column, separates them with a real
-            vertical rule on wide screens, and keeps the disambiguating
-            paragraph as part of the composition rather than a small
-            gray afterthought beneath. On mobile the rule becomes a
-            horizontal separator so the two-things quality survives when
-            the columns stack.
-
-            Copy is untouched — the paragraph beneath is the same
-            sentence the old design carried, with speaker names intact. */}
-        <section aria-labelledby="investment-figure" className="border-t border-b border-rule py-6 sm:py-8">
-          <p id="investment-figure" className="text-sm font-sans font-semibold text-ink-900">
-            Total estimated investment
-          </p>
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] sm:items-baseline gap-x-8 gap-y-6">
-            <div className="sm:text-right">
-              <p className="text-5xl sm:text-6xl font-display text-ink-900 leading-none tracking-[-0.03em]">
-                $8.5B
-              </p>
-              <p className="mt-3 text-sm font-sans font-semibold text-ink-600">
-                Grayslake&rsquo;s mayor
-              </p>
-            </div>
-            <div className="hidden sm:block self-stretch w-px bg-rule mx-auto" aria-hidden="true" />
-            {/* Mobile separator between $8.5B and $18B. This rule carries the
-                "two competing estimates, not a range" reading when the two
-                figures stack. Must remain visible — rule-strong, not
-                rule-soft — or the two numbers read as one continuous stat
-                and the editorial point of the block collapses. Do not
-                degrade to hairline in any future sweep. */}
-            <hr className="sm:hidden border-0 border-t border-rule-strong" aria-hidden="true" />
-            <div>
-              <p className="text-5xl sm:text-6xl font-display text-ink-900 leading-none tracking-[-0.03em]">
-                $18B
-              </p>
-              <p className="mt-3 text-sm font-sans font-semibold text-ink-600">
-                T5&rsquo;s chief executive
-              </p>
-            </div>
+            The investment card is the most editorially sensitive block on
+            the site: $8.5B and $18B are two different people making two
+            different claims, not a range anyone calculated. The two
+            figures sit side by side at equal size at every width, under a
+            label that says so, divided by a visible rule-strong line (not
+            a hairline) so they never read as one continuous stat. Copy
+            is untouched: the paragraph beneath is the same sentence the
+            old design carried, with speaker names intact. */}
+        <section aria-label="Key figures" className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4">
+          <div aria-labelledby="jobs-figure" role="group" className={`${CARD} flex flex-col`}>
+            <p id="jobs-figure" className={CARD_LABEL}>
+              Permanent jobs (estimated max)
+            </p>
+            <p className="mt-1 flex flex-wrap items-baseline gap-x-2 leading-tight">
+              <span className="text-base font-sans text-ink-600">up to</span>
+              <AnimatedNumber
+                value={1680}
+                duration={0.8}
+                className="text-2xl lg:text-[1.75rem] font-display text-ink-900 leading-tight tracking-tight"
+              />
+            </p>
+            <p className={CARD_NOTE}>
+              Village FAQ estimate, conditional on all 10 million sq ft being built. Excludes construction jobs. Grayslake Mayor Elizabeth Davies cited 1,500 (Oct. 2025); T5 chief executive Pete Marin cited &ldquo;over 1,600&rdquo; (Jul. 2026).
+            </p>
+            <p className="mt-auto pt-2">
+              <Link to="/project#jobs" className="inline-flex items-center min-h-[44px] text-sm font-sans font-semibold text-accent hover:text-accent-hover">
+                Full range on The Project →
+              </Link>
+            </p>
           </div>
-          <p className="mt-6 text-base font-sans text-ink-700 leading-relaxed max-w-2xl">
-            Two estimates, not a range. Grayslake&rsquo;s mayor said $8.5B; T5&rsquo;s chief executive said up to $18B. Nobody has published a figure in between, and no independent valuation exists.
-          </p>
-          <p className="mt-4">
-            <Link to="/project#tax" className="inline-flex items-center text-sm font-sans font-semibold text-accent hover:text-accent-hover">
-              Fiscal range on The Project →
-            </Link>
-          </p>
+
+          <div aria-labelledby="investment-figure" role="group" className={`${CARD} lg:col-span-2 flex flex-col`}>
+            <p id="investment-figure" className={CARD_LABEL}>
+              Total estimated investment
+            </p>
+            <p className="mt-1 text-sm font-sans font-semibold text-ink-900">
+              Two separate estimates from two sources. Not a range.
+            </p>
+            <div className="mt-2 grid grid-cols-2">
+              <div className="pr-4">
+                <p className="text-2xl lg:text-[1.75rem] font-display text-ink-900 leading-tight tracking-tight">
+                  $8.5B
+                </p>
+                <p className="mt-1 text-sm font-sans font-semibold text-ink-600">
+                  Grayslake&rsquo;s mayor
+                </p>
+              </div>
+              <div className="pl-4 border-l-2 border-rule-strong">
+                <p className="text-2xl lg:text-[1.75rem] font-display text-ink-900 leading-tight tracking-tight">
+                  $18B
+                </p>
+                <p className="mt-1 text-sm font-sans font-semibold text-ink-600">
+                  T5&rsquo;s chief executive
+                </p>
+              </div>
+            </div>
+            <p className={CARD_NOTE}>
+              Two estimates, not a range. Grayslake&rsquo;s mayor said $8.5B; T5&rsquo;s chief executive said up to $18B. Nobody has published a figure in between, and no independent valuation exists.
+            </p>
+            <p className="mt-auto pt-2">
+              <Link to="/project#tax" className="inline-flex items-center min-h-[44px] text-sm font-sans font-semibold text-accent hover:text-accent-hover">
+                Fiscal range on The Project →
+              </Link>
+            </p>
+          </div>
         </section>
 
-        {/* Five-column records grid on wide screens, stacked on mobile.
-            Every note string is passed through unchanged from
-            SECONDARY_STATS. */}
-        <section aria-label="Project figures" className="border-t border-rule pt-8">
-          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y divide-rule-strong sm:divide-y-0 sm:divide-x sm:divide-rule-strong">
-            {SECONDARY_STATS.map(({ label, numValue, suffix = '', value, note }, i) => (
-              <div key={label} className={`py-5 ${i === 0 ? 'sm:pl-0' : 'sm:pl-5'} sm:pr-5`}>
-                <dt className="text-xs font-sans font-semibold text-ink-600">
+        {/* Five boxed figures on wide screens, three then two on tablets,
+            two per row on phones. Every note string is passed through
+            unchanged from SECONDARY_STATS. */}
+        <section aria-label="Project figures">
+          <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+            {SECONDARY_STATS.map(({ label, numValue, suffix = '', value, note }) => (
+              <div key={label} className={CARD}>
+                <dt className={CARD_LABEL}>
                   {label}
                 </dt>
-                <dd className="mt-2 text-2xl font-display text-ink-900 tracking-tight">
+                <dd className={CARD_VALUE}>
                   {numValue != null ? <AnimatedNumber value={numValue} suffix={suffix} /> : value}
                 </dd>
-                <dd className="mt-1.5 text-xs font-sans text-ink-600 leading-snug">{note}</dd>
+                <dd className="mt-1 text-xs font-sans text-ink-600 leading-snug">{note}</dd>
               </div>
             ))}
           </dl>
@@ -219,12 +217,12 @@ export default function Home() {
             and caption stand on their own. Copy is unchanged; the map
             chrome and parcel-table chrome are refactored in their own
             commits. */}
-        <section aria-labelledby="land-ownership" className="space-y-5">
+        <section aria-labelledby="land-ownership" className="space-y-4">
           <div className="max-w-3xl">
-            <h2 id="land-ownership" className="text-3xl font-display text-ink-900 tracking-tight">
+            <h2 id="land-ownership" className="text-2xl sm:text-3xl font-display text-ink-900 tracking-tight leading-tight">
               Land Recorded to T5
             </h2>
-            <p className="mt-2 text-base font-sans text-ink-700 leading-relaxed">
+            <p className="mt-1.5 text-base font-sans text-ink-700 leading-relaxed">
               287.8 acres across 57 parcels in Grayslake, IL. The approved campus is larger, about 473.5 acres across five ordinances, and is not mapped.
             </p>
           </div>

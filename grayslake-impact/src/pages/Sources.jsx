@@ -147,18 +147,18 @@ export default function Sources() {
   const foia = sources.t5RecordsPacket2026
 
   return (
-    <Container size="default" className="py-10 sm:py-14 space-y-12">
+    <Container size="default" className="pt-6 sm:pt-8 pb-10 sm:pb-14 space-y-10">
       <PageTitle
         title={pageMeta['/documents'].title}
         description={pageMeta['/documents'].description}
         ogImage={pageMeta['/documents'].ogImage}
       />
 
-      <header className="border-b border-rule pb-8">
+      <header className="border-b border-rule pb-6">
         <p className="text-xs font-display italic text-ink-500 tracking-wide mb-2">
           Public Records Index
         </p>
-        <h1 className="text-4xl sm:text-5xl font-display text-ink-900 tracking-tight leading-[1.05] mb-3">
+        <h1 className="text-4xl sm:text-5xl font-display text-ink-900 tracking-tight leading-[1.02] mb-2">
           Documents &amp; Primary Sources
         </h1>
         <p className="text-base font-sans text-ink-700 max-w-2xl leading-relaxed">

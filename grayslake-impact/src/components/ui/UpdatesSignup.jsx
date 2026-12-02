@@ -135,7 +135,7 @@ export default function UpdatesSignup() {
           updates when the record changes.
         </p>
       ) : (
-        <form onSubmit={handleSubmit} className="mt-5 flex flex-col sm:flex-row gap-3 max-w-2xl">
+        <form onSubmit={handleSubmit} className="mt-4 flex flex-col sm:flex-row sm:items-end gap-3 max-w-2xl">
           <label htmlFor="updates-email" className="sr-only">Email address</label>
           <input
             id="updates-email"
@@ -157,6 +157,16 @@ export default function UpdatesSignup() {
         </form>
       )}
 
+      {/* Directly under the form, so the privacy promise sits next to the
+          box that asks for the address; an error, if any, follows it. */}
+      <p className="text-xs font-sans text-ink-500 mt-2">
+        No tracking, no sharing, no other mail. See{' '}
+        <a href="/privacy" className="underline underline-offset-4 decoration-rule-strong hover:decoration-accent hover:text-ink-700">
+          Privacy
+        </a>
+        .
+      </p>
+
       {state === 'error' && (
         <p
           role="alert"
@@ -169,14 +179,6 @@ export default function UpdatesSignup() {
           .
         </p>
       )}
-
-      <p className="text-xs font-sans text-ink-500 mt-3">
-        No tracking, no sharing, no other mail. See{' '}
-        <a href="/privacy" className="underline underline-offset-4 decoration-rule-strong hover:decoration-accent hover:text-ink-700">
-          Privacy
-        </a>
-        .
-      </p>
     </section>
   )
 }
