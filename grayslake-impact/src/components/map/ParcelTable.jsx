@@ -105,7 +105,7 @@ export default function ParcelTable({ parcels, headingLevel = 3, stacked = false
           </p>
         </div>
 
-        <div className="flex items-center gap-5 shrink-0">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1 shrink-0">
           <button
             onClick={handleExportCSV}
             className="text-sm font-sans text-accent hover:text-accent-hover underline underline-offset-4 decoration-accent min-h-[44px]"
@@ -126,7 +126,7 @@ export default function ParcelTable({ parcels, headingLevel = 3, stacked = false
       {/* ── Search / filter ───────────────────────────────────────────
           Quiet single-line input with a bottom rule that becomes the
           accent when focused. No pill, no fill, no leading icon. */}
-      <div className="relative pb-4">
+      <div className="relative mt-1 mb-5">
         <label htmlFor="parcel-filter" className="sr-only">Filter parcels</label>
         <input
           id="parcel-filter"

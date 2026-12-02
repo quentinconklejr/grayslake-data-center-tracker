@@ -43,22 +43,22 @@ export default function OpenQuestions() {
 
   return (
     <FootnoteProvider>
-      <Container size="default" className="py-8 sm:py-10 space-y-8">
+      <Container size="default" className="pt-6 sm:pt-8 pb-8 sm:pb-10 space-y-8">
         <PageTitle
           title={pageMeta['/questions']?.title || 'Open Questions'}
           description={pageMeta['/questions']?.description || ''}
           ogImage={pageMeta['/questions']?.ogImage || ''}
         />
 
-        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-rule pb-6">
+        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-rule pb-5">
           <div className="max-w-2xl">
             <p className="text-xs font-display italic text-ink-500 tracking-wide mb-2">
               Resident &amp; Journalist Guide
             </p>
-            <h1 className="text-4xl sm:text-5xl font-display text-ink-900 tracking-tight leading-[1.05]">
+            <h1 className="text-4xl sm:text-5xl font-display text-ink-900 tracking-tight leading-[1.02]">
               Frequently Asked Questions
             </h1>
-            <p className="text-base font-sans text-ink-700 mt-3 leading-relaxed">
+            <p className="text-base font-sans text-ink-700 mt-2 leading-relaxed">
               Water draw, power capacity, noise, taxes, and zoning approvals answered with public records.
             </p>
           </div>

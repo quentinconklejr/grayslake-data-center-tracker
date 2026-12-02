@@ -251,8 +251,8 @@ export default function SiteMap({ className = '', showCaption = true, aside = nu
           screen readers. */}
       <div className={aside ? 'xl:grid xl:grid-cols-[minmax(0,1fr)_30rem] xl:gap-x-10' : ''}>
       <div className={aside ? 'xl:row-span-2 xl:self-start xl:sticky xl:top-20' : ''}>
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-rule">
-        <div className="inline-flex items-center gap-2" role="group" aria-label="Base map style">
+      <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-4 gap-y-2 pb-3 border-b border-rule">
+        <div className="inline-flex items-center gap-2 shrink-0" role="group" aria-label="Base map style">
           <span className="text-xs font-sans font-semibold text-ink-600 mr-1">Base map</span>
           {[['satellite', 'Satellite'], ['plain', 'Plain']].map(([k, lbl]) => (
             <button
@@ -270,7 +270,7 @@ export default function SiteMap({ className = '', showCaption = true, aside = nu
             </button>
           ))}
         </div>
-        <span className="text-xs font-mono text-ink-500">
+        <span className="text-xs font-mono text-ink-600 whitespace-nowrap">
           {parcelCount} parcels &middot; {acres} acres
         </span>
       </div>
@@ -340,22 +340,23 @@ export default function SiteMap({ className = '', showCaption = true, aside = nu
           The single most consequential sentence on the site. Village
           approvals cover a larger area than T5 owns; the Village has
           never released that boundary as data; anyone drawing one is
-          drawing an estimate. Given the visual weight of a real pull
-          quote — heavy left rule, small caps label in the display
-          face, larger body text — so a scanning reader reads it before
-          they read the map. */}
+          drawing an estimate. Set as an inverted ink panel (paper text
+          on ink-900, the same inversion as the active segmented
+          control) so it is the highest-contrast block in the map
+          section and a scanning reader sees why the map shows recorded
+          ownership and not the approved footprint. */}
       <aside
         aria-label="Editor's note"
-        className="mt-6 border-l-[3px] border-ink-900 bg-paper-sunk pl-5 sm:pl-6 pr-5 py-4 max-w-2xl"
+        className="mt-5 bg-ink-900 text-paper border-l-[6px] border-accent pl-5 sm:pl-6 pr-5 py-4 max-w-2xl"
       >
-        <p className="text-2xs font-display font-semibold text-ink-800 uppercase tracking-[0.14em] mb-2">
+        <p className="text-2xs font-display font-semibold text-paper-sunk uppercase tracking-[0.14em] mb-1.5">
           Editor&rsquo;s note
         </p>
-        <p className="text-lg sm:text-xl font-display text-ink-900 leading-snug mb-3">
+        <p className="text-lg sm:text-xl font-display text-paper leading-snug mb-2">
           The approved campus is not drawn.
         </p>
-        <p className="text-base font-sans text-ink-700 leading-relaxed">
-          Village approvals cover <span className="font-mono text-ink-900">about 473.5 acres</span> across five
+        <p className="text-base font-sans text-paper leading-relaxed">
+          Village approvals cover <span className="font-mono font-semibold text-paper">about 473.5 acres</span> across five
           ordinances, a larger area than T5 currently owns. The Village FAQ gives the figure as up
           to 472 acres. Neither number has ever been published as a mappable boundary, so nothing
           here represents it. Anyone showing you an outline of the approved campus is showing you

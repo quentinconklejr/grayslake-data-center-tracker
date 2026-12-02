@@ -11,7 +11,7 @@ import SiteLocation from '../components/records/SiteLocation'
 export default function MapPage() {
   return (
     <FootnoteProvider>
-      <Container size="map" className="py-12 sm:py-16 space-y-12">
+      <Container size="map" className="pt-6 sm:pt-8 pb-12 sm:pb-16 space-y-8">
         <PageTitle
           title={pageMeta['/map'].title}
           description={pageMeta['/map'].description}
@@ -28,8 +28,8 @@ export default function MapPage() {
           <p className="text-base font-sans text-ink-700 leading-relaxed">
             Interactive satellite map and searchable tax directory displaying the 57 recorded Lake County tax parcels associated with T5 Data Centers in Grayslake, Illinois.
           </p>
-          <SiteLocation className="text-base font-sans text-ink-700 leading-relaxed mt-3" />
-          <p className="text-2xs font-mono text-ink-500 mt-3">
+          <SiteLocation className="text-base font-sans text-ink-700 leading-relaxed mt-2" />
+          <p className="text-2xs font-mono text-ink-500 mt-2">
             Last updated {LAST_UPDATED}
           </p>
         </header>

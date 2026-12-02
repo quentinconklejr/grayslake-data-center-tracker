@@ -1,8 +1,9 @@
 import { pageLink } from '../../data/records'
 
 /**
- * Where the campus is, in the ordinances' own words. One sentence, shared by
- * Home, Map and the Questions page so the three can never drift apart.
+ * Where the campus is: one plain sentence, then the ordinances' own words as
+ * a short citation line. Shared by Home, Map and the Questions page so the
+ * three can never drift apart.
  *
  * Every quoted phrase is copied from the hosted ordinance PDFs (pdftotext,
  * checked Dec 1, 2026). The Alleghany Road phrase is upper case because the
@@ -28,14 +29,27 @@ function Cite({ c }) {
   )
 }
 
-export default function SiteLocation({ className = '' }) {
+/**
+ * `className` styles the plain sentence; `citeClassName` the citation line
+ * under it. The citation line defaults to one step smaller than body text.
+ */
+export default function SiteLocation({
+  className = '',
+  citeClassName = 'mt-1.5 text-sm font-sans text-ink-600 leading-relaxed',
+}) {
   return (
-    <p className={className}>
-      The approving ordinances describe the land as the Cornerstone Property, &ldquo;Generally
-      Located Along Illinois Route 83 and Peterson Road&rdquo; <Cite c={CITES.cornerstone} />, and
-      the Phase 2 property, &ldquo;generally located west of Illinois Route 83 on Peterson
-      Road&rdquo; <Cite c={CITES.phase2} />; the Cornerstone legal description follows the
-      &ldquo;EAST LINE OF ALLEGHANY ROAD&rdquo; <Cite c={CITES.alleghany} />.
-    </p>
+    <>
+      <p className={className}>
+        The campus is on the Cornerstone Property and the Phase 2 property, farm fields near
+        Illinois Route 83, Peterson Road and Alleghany Road.
+      </p>
+      <p className={citeClassName}>
+        <span className="font-semibold text-ink-700">In the ordinances&rsquo; words:</span>{' '}
+        &ldquo;Generally Located Along Illinois Route 83 and Peterson Road&rdquo;{' '}
+        <Cite c={CITES.cornerstone} />; &ldquo;generally located west of Illinois Route 83 on
+        Peterson Road&rdquo; <Cite c={CITES.phase2} />; the Cornerstone legal description follows
+        the &ldquo;EAST LINE OF ALLEGHANY ROAD&rdquo; <Cite c={CITES.alleghany} />.
+      </p>
+    </>
   )
 }

@@ -220,7 +220,7 @@ function Counter({ n, label, tone, textCls, to }) {
 export default function Agreement() {
   return (
     <FootnoteProvider>
-      <Container size="default" className="py-10 sm:py-14">
+      <Container size="default" className="pt-6 sm:pt-8 pb-10 sm:pb-14">
         <PageTitle {...pageMeta['/agreement']} />
 
         {/* The rail sits in the page margin to the right of this column,
@@ -228,9 +228,9 @@ export default function Agreement() {
         <div className="relative">
         <OnThisPage items={PAGE_NAV} className="absolute top-0 left-full h-full ml-6 w-40" />
 
-        <FadeIn className="mb-10">
+        <FadeIn className="mb-7">
           <p className="text-xs font-display italic text-ink-500 tracking-wide mb-2">The Deal</p>
-          <h1 className="text-4xl sm:text-5xl font-display text-ink-900 tracking-tight leading-[1.05] break-words mb-4">
+          <h1 className="text-4xl sm:text-5xl font-display text-ink-900 tracking-tight leading-[1.02] break-words mb-3">
             What the Village agreed to
           </h1>
           <p className="text-lg font-sans text-ink-700 max-w-2xl leading-relaxed">
@@ -238,11 +238,11 @@ export default function Agreement() {
             published. This site does not have a copy. The page covers what officials have said
             publicly. It is not derived from the document.
           </p>
-          <p className="text-2xs font-mono text-ink-500 mt-4">Last updated {LAST_UPDATED}</p>
+          <p className="text-2xs font-mono text-ink-500 mt-3">Last updated {LAST_UPDATED}</p>
         </FadeIn>
 
         {/* The shape of the answer, before the detail. */}
-        <FadeIn className="mb-10">
+        <FadeIn className="mb-8">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-4">
             <Counter n={TERMS.length} label="terms on the public record" tone="border-status-construction" textCls="text-status-construction" to="on-the-record" />
             <Counter n={REVENUE_CLAIMS.length} label="revenue claims, none verified" tone="border-status-disputed" textCls="text-status-disputed" to="revenue-claims" />

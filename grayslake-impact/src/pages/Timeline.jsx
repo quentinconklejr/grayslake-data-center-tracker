@@ -76,24 +76,24 @@ export default function TimelinePage() {
 
   return (
     <FootnoteProvider>
-      <Container size="default" className="py-10 sm:py-14 space-y-10">
+      <Container size="default" className="pt-6 sm:pt-8 pb-10 sm:pb-14 space-y-8">
         <PageTitle
           title={pageMeta['/timeline'].title}
           description={pageMeta['/timeline'].description}
           ogImage={pageMeta['/timeline'].ogImage}
         />
 
-        <header className="border-b border-rule pb-6">
+        <header className="border-b border-rule pb-5">
           <p className="text-xs font-display italic text-ink-500 tracking-wide mb-2">
             Project History
           </p>
-          <h1 className="text-4xl sm:text-5xl font-display text-ink-900 tracking-tight leading-[1.05] mb-3">
+          <h1 className="text-4xl sm:text-5xl font-display text-ink-900 tracking-tight leading-[1.02] mb-2">
             Timeline of Events
           </h1>
           <p className="text-base font-sans text-ink-700 leading-relaxed max-w-2xl">
             Chronological record of village approvals, legal filings, opposition actions, and state policy updates.
           </p>
-          <p className="text-2xs font-mono text-ink-500 mt-3">
+          <p className="text-2xs font-mono text-ink-500 mt-2">
             Last updated {LAST_UPDATED}
           </p>
         </header>
@@ -105,7 +105,7 @@ export default function TimelinePage() {
             base-map toggle. */}
         {/* Export sits above the filters so the sticky bar holds only the
             chips and stays one row high. */}
-        <div className="flex justify-end -mb-6">
+        <div className="flex justify-end -mb-4">
           <button
             onClick={handleExportCSV}
             className="text-sm font-sans text-accent hover:text-accent-hover underline underline-offset-4 decoration-accent shrink-0 min-h-[44px]"
