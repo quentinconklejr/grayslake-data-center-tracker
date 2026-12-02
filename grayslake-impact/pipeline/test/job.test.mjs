@@ -15,7 +15,7 @@ import { makeTriage } from '../lib/triage.mjs'
 import { loadFlagContext } from '../lib/flags.mjs'
 import { makeNotifier } from '../lib/notify.mjs'
 import { buildPr, makeDiff, openLivePr, ghCommandPreview } from '../lib/pr.mjs'
-import { dueFetchers, acquireLock, releaseLock, isOnline, runJob, pushStore } from '../lib/job.mjs'
+import { dueFetchers, acquireLock, releaseLock, isOnline, runJob, pushStore, catchUpNotice, MODEL_RETRIES } from '../lib/job.mjs'
 import { renderTimelineEntry, renderSourceEntry, renderUpdateEntry } from '../lib/render.mjs'
 import { takeWarnings } from '../lib/log.mjs'
 import { sources } from '../../src/data/sources.js'
@@ -79,8 +79,25 @@ test('ntfy live sends title and link only, with the token as a bearer header, an
   const n = makeNotifier({ ncfg: cfg.notify.ntfy, live: true, env: { NTFY_TOPIC: 'topicX', NTFY_TOKEN: 'tokY' }, store, dryRunDir: 'd', fetchImpl })
   const r = await n.draftReady({ effectiveTier: 1, entry: { title: 'T' } }, 'https://pr')
   assert.equal(calls[0].opts.headers.Authorization, 'Bearer tokY')
-  assert.equal(calls[0].opts.headers.Click, 'https://pr')
+  assert.equal(JSON.parse(calls[0].opts.body).click, 'https://pr')
   assert.ok(!JSON.stringify(r).includes('tokY') && !JSON.stringify(r).includes('topicX'))
+})
+
+test('ntfy live: a title with a curly apostrophe is sent (the 2026-11-30 TypeError)', async () => {
+  const store = tempStore()
+  const calls = []
+  // Build real Headers, as fetch does: a non-Latin-1 header value throws here.
+  const fetchImpl = async (url, opts) => { new Headers(opts.headers); calls.push({ url, opts }); return { ok: true, status: 200 } }
+  const n = makeNotifier({ ncfg: cfg.notify.ntfy, live: true, dryRunJob: true, env: { NTFY_TOPIC: 'topicX' }, store, dryRunDir: 'd', fetchImpl })
+  const title = 'Village of Grayslake issues permit for second building at Cornerstone’s T5 campus'
+  const r = await n.draftReady({ effectiveTier: 1, entry: { title } }, 'https://pr')
+  assert.deepEqual(r, { ok: true, mode: 'live' })
+  const body = JSON.parse(calls[0].opts.body)
+  assert.equal(body.title, `Tracker draft (dry run): ${title}`, 'the apostrophe survives')
+  assert.equal(body.topic, 'topicX')
+  assert.equal(body.priority, 4)
+  assert.ok(!calls[0].url.includes('topicX'), 'the topic is not in the URL')
+  for (const v of Object.values(calls[0].opts.headers)) assert.ok(/^[\x20-\x7e]*$/.test(v), `header ${v} is ASCII`)
 })
 
 // --- PRs -------------------------------------------------------------------------------------
@@ -198,6 +215,46 @@ function jobDeps(store, over = {}) {
   }
 }
 
+// The model does not answer (2026-10-30: "provider error: fetch failed").
+const downProvider = { ...stubProvider(), async generateJSON() { throw new Error('fetch failed') } }
+
+test('job: when the model does not answer, the item is not "0 claims": it stays pending and an alert says so', async () => {
+  const store = tempStore()
+  const { deps } = jobDeps(store, { provider: downProvider })
+  const r = await quietly(() => runJob(deps))
+  assert.equal(r.prs.length, 0)
+  assert.equal(r.stageC.extracted, 0, 'not counted as read')
+  assert.equal(r.stageC.modelFailed.length, 1)
+  assert.match(r.stageC.modelFailed[0].error, /fetch failed/)
+  assert.ok(r.alerts.some(a => /the model did not answer for 1 item\(s\) \(fetch failed\); left pending/.test(a)), r.alerts.join(' | '))
+  const item = findItemJson(store)
+  assert.equal(item.stageC, undefined, 'still pending')
+  assert.equal(item.modelFailures, 1)
+})
+
+test('job: a pending item is read on the next run once the model answers', async () => {
+  const store = tempStore()
+  await quietly(() => runJob(jobDeps(store, { provider: downProvider }).deps))
+  const r = await quietly(() => runJob(jobDeps(store, { now: new Date(NOW.getTime() + 30 * 60_000) }).deps))
+  assert.equal(r.stageC.extracted, 1)
+  assert.equal(r.prs.length, 1)
+  assert.ok(findItemJson(store).stageC.runId)
+})
+
+test('job: after three runs the model cannot answer, the item is given up on, by name', async () => {
+  const store = tempStore()
+  let r
+  for (let i = 0; i < MODEL_RETRIES; i++) r = await quietly(() => runJob(jobDeps(store, { provider: downProvider, now: new Date(NOW.getTime() + i * 30 * 60_000) }).deps))
+  assert.ok(r.alerts.some(a => /^gave up on Data center moratorium .* after 3 runs/.test(a)), r.alerts.join(' | '))
+  assert.match(findItemJson(store).stageC.gaveUp, /did not answer on 3 runs/)
+})
+
+function findItem(store) {
+  const walk = d => store.list(d).flatMap(f => (f.endsWith('.json') ? [`${d}/${f}`] : walk(`${d}/${f}`)))
+  return walk('shadow/items')[0]
+}
+const findItemJson = store => store.readJson(findItem(store))
+
 test('job: a full dry run fetches, triages, extracts, drafts, writes PR files and an ntfy line, and pushes the store', async () => {
   const store = tempStore()
   const { deps, runs } = jobDeps(store)
@@ -246,13 +303,29 @@ test('job: offline stops early and records it; the next online run catches up', 
   assert.equal(r2.fetch['village-newsflash'].new, 1)
 })
 
-test('job: a run after 48 hours without success raises a health alert (dry-run ntfy)', async () => {
+test('job: a run after a long gap raises a catch-up notice with start and end (dry-run ntfy)', async () => {
   const store = tempStore()
   store.writeJson('state/job.json', { fetchers: {}, lastSuccessAt: '2026-09-29T12:00:00Z' })
   const { deps } = jobDeps(store)
   const r = await quietly(() => runJob(deps))
-  assert.ok(r.alerts.some(a => /no completed run for 72 hours/.test(a)))
+  assert.ok(r.alerts.some(a => /^catch-up: no completed run from Sep 29, 2026, 7:00 AM CDT to .*\(3\.0 days; /.test(a)), r.alerts.join(' | '))
+  assert.equal(r.catchUp.start, '2026-09-29T12:00:00.000Z')
   assert.ok(r.notifications.some(n => n.kind === 'health' && n.mode === 'dry-run'))
+})
+
+test('catch-up notice: after 2 hours by default, never for a normal 30-minute gap', () => {
+  const at = h => new Date(Date.parse('2026-11-20T19:47:56Z') + h * 3_600_000)
+  assert.equal(catchUpNotice('2026-11-20T19:47:56Z', at(0.5), {}), null)
+  assert.equal(catchUpNotice('2026-11-20T19:47:56Z', at(2), {}), null, 'exactly 2 hours is not more than 2')
+  assert.match(catchUpNotice('2026-11-20T19:47:56Z', at(2.5), {}).text, /\(2\.5 hours; /)
+  assert.equal(catchUpNotice(null, at(100), {}), null, 'a first run has nothing to catch up on')
+  assert.equal(catchUpNotice('2026-11-20T19:47:56Z', at(3), { catch_up_notice_after_hours: 4 }), null)
+})
+
+test('catch-up notice: the 2026-11-20 to 2026-11-30 outage is reported with both dates', () => {
+  const n = catchUpNotice('2026-11-20T19:47:56.657Z', new Date('2026-11-30T07:51:48.983Z'), { catch_up_notice_after_hours: 2, time_zone: 'America/Chicago' })
+  assert.equal(n.text, 'catch-up: no completed run from Nov 20, 2026, 1:47 PM CST to Nov 30, 2026, 1:51 AM CST (9.5 days; machine asleep or offline?). Catching up now.')
+  assert.equal(n.end, '2026-11-30T07:51:48.983Z')
 })
 
 test('job: a held lock skips the run', async () => {
@@ -318,8 +391,8 @@ test('ntfy in a dry run: real push allowed by config, titled as a dry run, link 
   const calls = []
   const n = makeNotifier({ ncfg: cfg.notify.ntfy, live: true, dryRunJob: true, env: { NTFY_TOPIC: 't' }, store, dryRunDir: 'd', fetchImpl: async (u, o) => { calls.push(o); return { ok: true, status: 200 } } })
   await n.draftReady({ effectiveTier: 1, entry: { title: 'X' } }, 'https://github.com/quentinconklejr/private-info/blob/main/reports/dry-run/r/01.md')
-  assert.match(calls[0].headers.Title, /(dry run)/)
-  assert.match(calls[0].body, /nothing was opened on the site repo/)
+  assert.match(JSON.parse(calls[0].body).title, /(dry run)/)
+  assert.match(JSON.parse(calls[0].body).message, /nothing was opened on the site repo/)
   assert.equal(cfg.notify.ntfy.send_in_dry_run, true)
   assert.equal(cfg.job.live, false, 'the job itself stays a dry run')
 })

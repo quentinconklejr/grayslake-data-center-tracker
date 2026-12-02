@@ -198,7 +198,9 @@ job:
     ilga-bills: 1440
   lock_stale_minutes: 180          # a lock older than this is from a crashed run
   max_prs_per_run: 5
-  health_alert_after_hours: 48     # no completed run for this long → alert
+  health_alert_after_hours: 48     # kept for older configs; catch_up_notice_after_hours wins
+  catch_up_notice_after_hours: 2   # no completed run for this long → catch-up notice with gap start and end
+  time_zone: America/Chicago       # how the catch-up notice writes times
   connectivity_check: [https://www.villageofgrayslake.com/, https://www.ilga.gov/]
   site_repo:
     dir: C:/Users/Quentin/grayslake-data-center-tracker

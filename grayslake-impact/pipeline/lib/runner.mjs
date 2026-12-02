@@ -91,11 +91,18 @@ export async function runFetchers({ fetchers, store, cfg, registry, sources, htt
       const published = pageDate ?? cand.published
       if (firstRun && f.pageDate && !inWindow(published)) { baseline(); continue }
 
-      const tierInfo = lookup(registry, cand.tierUrl ?? cand.url)
+      // A fetcher can hand back a different document than the listing linked
+      // (a News Flash stub whose only text is "see a press release here":
+      // the press release itself is the source). `doc.url` is then the item's
+      // URL for tiering, dedupe, the source entry and the snapshot; the post
+      // it came from is kept as meta.followedFrom. The candidate key is
+      // unchanged, so the item is still "seen" under the post's key.
+      const itemUrl = doc.url ?? cand.url
+      const tierInfo = lookup(registry, cand.tierUrl ?? itemUrl)
       // A record cut from a shared page (one bill action of many on the bill's
       // status page) is identified by page URL plus its key, not the page URL.
       // (A query parameter, not a #fragment: canonicalUrl drops fragments.)
-      const dedupeUrl = doc.kind === 'record' ? `${cand.url}${cand.url.includes('?') ? '&' : '?'}_record=${encodeURIComponent(cand.key)}` : cand.url
+      const dedupeUrl = doc.kind === 'record' ? `${cand.url}${cand.url.includes('?') ? '&' : '?'}_record=${encodeURIComponent(cand.key)}` : itemUrl
       const dd = classify(index, { url: dedupeUrl, text: doc.text }, cited)
       const id = `${f.name}:${sha256(cand.key).slice(0, 16)}`
       const update = f.isUpdate?.(state, cand) ?? false
@@ -107,7 +114,7 @@ export async function runFetchers({ fetchers, store, cfg, registry, sources, htt
       }
       const item = {
         id, runId, fetcher: f.name, key: cand.key,
-        url: cand.url, finalUrl: doc.finalUrl ?? cand.url, canonicalUrl: dd.canonicalUrl,
+        url: itemUrl, finalUrl: doc.finalUrl ?? itemUrl, canonicalUrl: dd.canonicalUrl,
         title: cand.title, published, fetchedAt: new Date().toISOString(),
         tier: tierInfo.tier, registryId: tierInfo.id, party: tierInfo.party ?? null,
         kind: doc.kind, contentType: doc.contentType ?? null,
@@ -115,7 +122,7 @@ export async function runFetchers({ fetchers, store, cfg, registry, sources, htt
         textSha256: sha256(doc.text ?? ''), contentHash: dd.contentHash,
         text: doc.text ?? '', textChars: (doc.text ?? '').length,
         pages: doc.pages ?? null, scannedPages: doc.scannedPages ?? [],
-        meta: { ...(cand.meta ?? {}), ...(doc.meta ? { page: doc.meta } : {}), ...(pageDate && cand.published && pageDate !== cand.published.slice(0, 10) ? { listedDate: cand.published } : {}) },
+        meta: { ...(cand.meta ?? {}), ...(doc.meta ? { page: doc.meta } : {}), ...(pageDate && cand.published && pageDate !== cand.published.slice(0, 10) ? { listedDate: cand.published } : {}), ...(doc.followedFrom ? { followedFrom: doc.followedFrom } : {}) },
         update,
         dedupe: {
           duplicateOf: dd.duplicateOf ?? null, reason: dd.reason ?? null,
@@ -143,7 +150,7 @@ export async function runFetchers({ fetchers, store, cfg, registry, sources, htt
       f.onNewItem?.(state, cand)
       stats.items.push({ id, title: cand.title, tier: item.tier, duplicateOf: item.dedupe.duplicateOf, path: itemPath })
 
-      const target = f.snapshot === 'always' ? cand.url : f.snapshot === 'page' ? cand.snapshotTarget : null
+      const target = f.snapshot === 'always' ? itemUrl : f.snapshot === 'page' ? cand.snapshotTarget : null
       if (snapshots && target && !dd.duplicateOf && !queue.some(q => q.target === target && q.status === 'pending')) {
         const pageLevel = f.snapshot === 'page'
         queue.push({

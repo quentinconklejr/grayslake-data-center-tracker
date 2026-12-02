@@ -74,8 +74,11 @@ const result = await processItems(inputs, {
 })
 const summary = writeStageC(store, `shadow/stage-c/${runId}`, runId, result, { model: provider.model, numCtx: provider.numCtx, warnings: takeWarnings() })
 
-// Mark processed Stage B items so the next run skips them.
-for (const rel of shadowPaths) { const it = store.readJson(rel); it.stageC = { runId }; store.writeJson(rel, it) }
+// Mark processed Stage B items so the next run skips them. An item the model
+// did not answer for is not processed: it stays pending for the job.
+const modelFailedIds = new Set((result.modelFailed ?? []).map(m => m.id))
+for (const rel of shadowPaths) { const it = store.readJson(rel); if (modelFailedIds.has(it.id)) continue; it.stageC = { runId }; store.writeJson(rel, it) }
+if (modelFailedIds.size) console.warn(`the model did not answer for ${modelFailedIds.size} item(s); left pending: ${[...modelFailedIds].join(', ')}`)
 
 const { filteredItems, ...printable } = summary
 void filteredItems
