@@ -1,11 +1,15 @@
 {
   "cleanUrls": true,
   "redirects": [
-    {
-      "source": "/sources",
-      "destination": "/documents",
-      "permanent": true
-    }
+    { "source": "/sources", "destination": "/documents", "statusCode": 301 },
+    { "source": "/tax", "destination": "/project#tax", "statusCode": 301 },
+    { "source": "/tax-impact", "destination": "/project#tax", "statusCode": 301 },
+    { "source": "/jobs", "destination": "/project#jobs", "statusCode": 301 },
+    { "source": "/energy", "destination": "/project#energy", "statusCode": 301 },
+    { "source": "/schools", "destination": "/project#schools", "statusCode": 301 },
+    { "source": "/residents", "destination": "/questions", "statusCode": 301 },
+    { "source": "/reporters", "destination": "/figures", "statusCode": 301 },
+    { "source": "/officials", "destination": "/timeline", "statusCode": 301 }
   ],
   "rewrites": [
     {

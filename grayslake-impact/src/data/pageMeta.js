@@ -10,11 +10,21 @@
 // file as the only place these strings live — if they drift, previews lie.
 export const SITE_ORIGIN = 'https://grayslakedatacentertracker.org'
 
+export const BASE_TITLE = 'Grayslake Data Center Tracker'
+const SUFFIX = ' | Grayslake Data Center Tracker'
+/**
+ * The full <title>. A title that already names Grayslake skips the site
+ * suffix, so search results do not repeat "Grayslake" and the searched
+ * wording fits in under 60 characters. Shared by PageTitle (runtime) and
+ * scripts/build-route-html.js (static shells) so the two cannot differ.
+ */
+export const fullTitle = title => (!title ? BASE_TITLE : title.includes('Grayslake') ? title : `${title}${SUFFIX}`)
+
 export const pageMeta = {
   '/': {
-    title: 'Grayslake Data Center Map, Records and Key Figures',
+    title: 'T5 Data Center Grayslake: Location, Records, Timeline',
     description:
-      'Tracking the T5 @ Chicago IV data center in Grayslake, Illinois. Jobs, taxes, energy, water and the pending litigation, with a source behind every figure.',
+      'Where the T5 data center in Grayslake, Illinois is, what the Village approved, permits, the lawsuit and a parcel map, with a source behind every figure.',
     ogImage: '/og/home.png',
   },
   '/agreement': {
@@ -54,9 +64,9 @@ export const pageMeta = {
     ogImage: '/og/schools.png',
   },
   '/timeline': {
-    title: 'Timeline',
+    title: 'Grayslake Data Center Timeline: Approvals to Lawsuit',
     description:
-      'A dated record of the T5 @ Chicago IV project: village approvals, construction, legal challenges and state policy changes, each one sourced.',
+      'Grayslake data center timeline: T5 approvals, land purchases, building permits, the 2026 lawsuit and state policy, each dated and sourced.',
     ogImage: '/og/timeline.png',
   },
   '/questions': {
@@ -72,9 +82,9 @@ export const pageMeta = {
     ogImage: '/og/map.png',
   },
   '/documents': {
-    title: 'Grayslake Data Center Sources and Documents',
+    title: 'Grayslake Data Center Documents and Public Records',
     description:
-      'Every document and source behind the Grayslake Data Center Tracker, including the archived Village FAQ, Lake County parcel data and press coverage.',
+      'Every source behind this T5 data center tracker for Grayslake: Village ordinances and statements, the court complaint, county parcel data and news coverage.',
     ogImage: '/og/sources.png',
   },
   '/accessibility': {

@@ -229,6 +229,11 @@ export const sourceTiers = {
     "registryId": "village-grayslake-statements",
     "label": "Tier 1 · party statement"
   },
+  "villageMinutesCow1031_2026": {
+    "tier": 1,
+    "registryId": "village-grayslake",
+    "label": "Tier 1 · public record"
+  },
   "villageNewsletterDec2026": {
     "tier": 1,
     "registryId": "village-grayslake-statements",

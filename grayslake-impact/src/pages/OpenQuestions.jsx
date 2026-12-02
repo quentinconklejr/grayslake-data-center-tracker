@@ -7,6 +7,7 @@ import { questionStatus, STATUS_META } from '../data/questionStatus'
 import ItemCitations from '../components/ui/ItemCitations'
 import StatusPill from '../components/records/StatusPill'
 import { FootnoteProvider, FootnoteList } from '../components/ui/FootnoteContext'
+import QuickAnswers from '../components/records/QuickAnswers'
 
 /*
  * Frequently-asked questions, each collapsed into an accordion row on
@@ -69,6 +70,8 @@ export default function OpenQuestions() {
             {allOpen ? 'Collapse all' : 'Expand all'}
           </button>
         </header>
+
+        <QuickAnswers />
 
         {/* Keyword search. Filters the list as you type; the count below
             the box is a live region so a screen reader hears the result. */}

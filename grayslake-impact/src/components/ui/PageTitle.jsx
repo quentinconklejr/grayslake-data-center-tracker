@@ -1,10 +1,7 @@
 import { useEffect } from 'react'
+// The suffix rule lives in pageMeta.js, shared with the static shells.
+import { fullTitle as makeFullTitle } from '../../data/pageMeta'
 
-const BASE_TITLE = 'Grayslake Data Center Tracker'
-const SUFFIX = ' | Grayslake Data Center Tracker'
-// A title that already starts with the site name skips the suffix, so it
-// does not say "Grayslake Data Center" twice.
-const withSuffix = title => (title.startsWith('Grayslake Data Center') ? title : `${title}${SUFFIX}`)
 const CANONICAL_ORIGIN = 'https://grayslakedatacentertracker.org'
 
 function absolute(path) {
@@ -37,7 +34,7 @@ function upsertLink(rel, href) {
 }
 
 export default function PageTitle({ title, description, ogImage }) {
-  const fullTitle = title ? withSuffix(title) : BASE_TITLE
+  const fullTitle = makeFullTitle(title)
 
   useEffect(() => {
     const prev = document.title

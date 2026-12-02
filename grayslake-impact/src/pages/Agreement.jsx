@@ -127,7 +127,7 @@ const REVENUE_CLAIMS = [
 const VILLAGE_SHARE = [
   {
     figure: '50% of new campus revenue',
-    scope: 'The column says “the Village Board has allocated 50% of all new revenue from the data center campus directly to resident affordability relief,” with “up to approximately $2,000 per household annually if the campus is fully built.” No date of a Board vote is given.',
+    scope: 'The column says “the Village Board has allocated 50% of all new revenue from the data center campus directly to resident affordability relief,” with “up to approximately $2,000 per household annually if the campus is fully built.” The column gives no date of a Board vote.',
     speaker: 'Mayor of Grayslake, November 2026 newsletter',
     sourceKey: 'villageNewsletterNov2026',
   },
@@ -473,9 +473,11 @@ export default function Agreement() {
             How the Mayor says the Village&rsquo;s share would be used
           </h3>
           <p className="text-sm font-sans text-ink-700 mb-4 max-w-prose leading-relaxed">
-            Two newer figures from the Mayor&rsquo;s newsletter column. They are Village statements,
-            not Board records this site has found, and they measure different things from the claims
-            above.
+            Two newer figures from the Mayor&rsquo;s newsletter column. They measure different things
+            from the claims above. The minutes of the Board&rsquo;s October 31, 2026 committee meeting
+            record the 50% share as a consensus &ldquo;to continue the planning in line with this
+            direction,&rdquo; with no motion or vote on it.
+            <SourceCitation sourceKey="villageMinutesCow1031_2026" />
           </p>
           <div className="divide-y divide-rule-strong border-y border-rule">
             {VILLAGE_SHARE.map(c => (

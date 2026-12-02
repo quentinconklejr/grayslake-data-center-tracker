@@ -11,6 +11,7 @@ import { FootnoteProvider, FootnoteList } from '../components/ui/FootnoteContext
 import { projections } from '../data/projections'
 import { LAST_UPDATED } from '../data/siteConfig'
 import { recordsTotals, recordsPackets } from '../data/records'
+import SiteLocation from '../components/records/SiteLocation'
 
 const { project } = projections
 const recordsPacket = recordsPackets['t5-2024-2025']
@@ -55,6 +56,7 @@ export default function Home() {
           <p className="text-lg sm:text-xl font-sans text-ink-700 leading-snug">
             Farm fields at Peterson and Alleghany roads.
           </p>
+          <SiteLocation className="text-base font-sans text-ink-700 leading-relaxed max-w-3xl" />
           <p className="text-2xs font-mono text-ink-500 pt-1">
             Every claim linked to its source &middot; Last updated {LAST_UPDATED}
           </p>

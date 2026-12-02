@@ -435,13 +435,28 @@ export const sources = {
     note: "Two pages. Linked from the Village News Flash post \"Village of Grayslake Press Release 11/23\". The permit itself has not been published.",
     verified: "Dec 1, 2026",
   },
+  // A scanned PDF with no text layer. The quotes cited from it were read with
+  // tesseract OCR and then checked word for word against the rendered page
+  // images (pages 2 and 5); OCR text alone is never treated as evidence.
+  villageMinutesCow1031_2026: {
+    category: "government",
+    title: "Minutes of the Special Committee of the Whole Meeting of the Board of Trustees of the Village of Grayslake held October 31, 2026 (CIP Workshop)",
+    publisher: "Village of Grayslake",
+    date: "Meeting held Oct. 31, 2026; posted Nov. 18, 2026",
+    url: "https://www.villageofgrayslake.com/DocumentCenter/View/16336/2026-10-31-COW-Special-Meeting-Minutes---CIP-Workshop",
+    archiveUrl: "https://web.archive.org/web/20261118235401/https://www.villageofgrayslake.com/DocumentCenter/View/16336/2026-10-31-COW-Special-Meeting-Minutes---CIP-Workshop",
+    note: "5 pages, scanned (no text layer), signed by the Deputy Village Clerk. Cited for pages 2 and 5. The archived copy is byte-identical to the file on the Village site (SHA-256 bd7cad0b74be8c4f6ff025159695fa9ecb6963706258dad955ddea2616d22a6e).",
+    verified: "Dec 1, 2026",
+  },
   villageNewsletterDec2026: {
     category: "government",
     title: "Grayslake Village Newsletter, December 2026",
     publisher: "Village of Grayslake",
     date: "Posted Nov. 25, 2026",
     url: "https://www.villageofgrayslake.com/DocumentCenter/View/16375/December-2026",
-    archiveUrl: "https://web.archive.org/web/20261130075256/https://www.villageofgrayslake.com/DocumentCenter/View/16375/December-2026",
+    // No archiveUrl: the snapshot the pipeline recorded on Nov 30
+    // (web/20261130075256) returned 404 on Dec 1 and the Wayback availability
+    // API lists none. Add one once a capture is confirmed.
     note: "5 pages. Cited for page 2, the Mayor's column (\"From the Mayor\", signed Mayor Davies).",
     verified: "Dec 1, 2026",
   },

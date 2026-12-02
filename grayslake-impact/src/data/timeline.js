@@ -189,9 +189,19 @@ export const timelineEvents = [
     date: "2026-10-29",
     title: "Mayor’s newsletter column says the Board has allocated half of new campus revenue to resident relief",
     description:
-      "In her column in the Village’s November 2026 newsletter, Mayor Elizabeth Davies wrote that “the Village Board has allocated 50% of all new revenue from the data center campus directly to resident affordability relief.” She wrote that the Village is “finalizing the distribution mechanisms which may include direct payments, bill credits, or fee reductions,” and that “Current estimates indicate up to approximately $2,000 per household annually if the campus is fully built.” The column does not give the date of a Board vote, and this site has not found a Board resolution or ordinance making the allocation. The $2,000 figure is the Village’s estimate.",
+      "In her column in the Village’s November 2026 newsletter, Mayor Elizabeth Davies wrote that “the Village Board has allocated 50% of all new revenue from the data center campus directly to resident affordability relief.” She wrote that the Village is “finalizing the distribution mechanisms which may include direct payments, bill credits, or fee reductions,” and that “Current estimates indicate up to approximately $2,000 per household annually if the campus is fully built.” The column does not give the date of a Board vote. In the Board documents this site reviewed, the 50% share appears in the minutes of the October 31 committee meeting as a consensus to continue planning, not as a vote (see that entry). The $2,000 figure is the Village’s estimate.",
     category: "policy",
     sourceKey: "villageNewsletterNov2026",
+  },
+  {
+    // Official record, stated as fact. Scanned minutes: every quote below was
+    // checked against the page image, not taken from OCR text alone.
+    date: "2026-10-31",
+    title: "Board committee minutes record consensus to plan a 50% share for resident cost relief",
+    description:
+      "The minutes of the Village Board’s October 31, 2026 special Committee of the Whole meeting record that Mayor Davies suggested that the percentages of revenue to the Major Infrastructure and Project Reserve and the Resident Cost Control Fund “be switched increasing the percentage of the Resident Cost Control Fund to 50%,” and that “the consensus was to continue the planning in line with this direction.” The minutes record no motion or roll-call vote on the allocation. The same minutes record the Village Manager stating that the Water and Sewer Capital Project Fund “receives its revenues from developer connection fees” and that, “due to these two Cornerstone building permits, up to $800,000 in this fund is available for any 2027 water/sewer projects selected by the Board.”",
+    category: "policy",
+    sourceKey: "villageMinutesCow1031_2026",
   },
   {
     // The Village is a defendant: everything here is its account, attributed.
