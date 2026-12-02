@@ -26,17 +26,17 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { pageMeta, SITE_ORIGIN } from '../src/data/pageMeta.js'
+import { pageMeta, SITE_ORIGIN, fullTitle } from '../src/data/pageMeta.js'
 import { recordsPackets, recordsFiles, recordsDocuments } from '../src/data/records.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 
-const BASE_TITLE = 'Grayslake Data Center Tracker'
-const SUFFIX = ' | Grayslake Data Center Tracker'
-// A title that already starts with the site name skips the suffix, so it
-// does not say "Grayslake Data Center" twice.
-const withSuffix = title => (title.startsWith('Grayslake Data Center') ? title : `${title}${SUFFIX}`)
+// Routes vercel.json answers with a server-side 301. They get no shell: a
+// 200 page that bounces in JavaScript is what Search Console reported as a
+// "page with redirect", and Vercel applies redirects before the filesystem
+// anyway, so a shell there would never be served.
+const SERVER_REDIRECTS = new Set(JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8')).redirects.map(r => r.source))
 
 const escape = str =>
   String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -46,19 +46,6 @@ function setMeta(html, attr, name, content) {
   const pattern = new RegExp(`(<meta\\s+${attr}="${name}"\\s+content=")[^"]*(")`, 'i')
   if (pattern.test(html)) return html.replace(pattern, `$1${escape(content)}$2`)
   return html.replace('</head>', `    <meta ${attr}="${name}" content="${escape(content)}" />\n  </head>`)
-}
-
-/**
- * Routes that still have a shell so old shared links keep producing a correct
- * card, but which redirect the moment React boots. Their canonical points at
- * where the content actually lives, otherwise Google indexes both addresses
- * and splits the ranking between a real page and a page that bounces.
- */
-const REDIRECT_CANONICAL = {
-  '/tax-impact': '/project',
-  '/jobs': '/project',
-  '/energy': '/project',
-  '/schools': '/project',
 }
 
 /**
@@ -115,9 +102,10 @@ const template = readFileSync(join(dist, 'index.html'), 'utf8')
 let count = 0
 
 for (const [route, meta] of Object.entries(pageMeta)) {
-  const title = meta.title ? withSuffix(meta.title) : BASE_TITLE
+  if (SERVER_REDIRECTS.has(route)) continue
+  const title = fullTitle(meta.title)
   const url = `${SITE_ORIGIN}${route === '/' ? '/' : route}`
-  const canonicalUrl = `${SITE_ORIGIN}${REDIRECT_CANONICAL[route] ?? (route === '/' ? '/' : route)}`
+  const canonicalUrl = url
   const image = `${SITE_ORIGIN}${meta.ogImage}`
 
   let html = template

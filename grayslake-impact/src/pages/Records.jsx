@@ -4,7 +4,7 @@ import Container from '../components/layout/Container'
 import ReportErrorLink from '../components/ui/ReportErrorLink'
 import { pageMeta } from '../data/pageMeta'
 import { LAST_UPDATED } from '../data/siteConfig'
-import { recordsPackets, recordsProjects, recordsTotals } from '../data/records'
+import { recordsPackets, recordsProjects, recordsTotals, recordsDocuments } from '../data/records'
 
 const packet = recordsPackets['t5-2024-2025']
 const project = recordsProjects.t5
@@ -83,6 +83,26 @@ export default function Records() {
                 <span aria-hidden="true">→</span>
               </Link>
             </p>
+            {/* Every record page linked from here, not only the packet page,
+                so each ordinance page has a crawlable path from /records. */}
+            <h4 className="text-xs font-sans font-semibold text-ink-600 mt-4 mb-1">
+              The five ordinances
+            </h4>
+            <ul className="divide-y divide-rule-soft border-y border-rule-soft max-w-2xl">
+              {recordsDocuments.map(d => (
+                <li key={d.id}>
+                  <Link
+                    to={`/records/t5/${d.id}`}
+                    className="flex flex-wrap items-baseline gap-x-3 py-2 min-h-[44px] text-sm font-sans text-ink-700 hover:text-accent"
+                  >
+                    <span className="font-mono text-ink-900 underline underline-offset-4 decoration-rule-strong">
+                      Ordinance {d.ordinance}
+                    </span>
+                    <span>{d.shortTitle}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </li>
         </ol>
       </section>

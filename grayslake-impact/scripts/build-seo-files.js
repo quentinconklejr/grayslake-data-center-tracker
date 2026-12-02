@@ -4,46 +4,16 @@ import { fileURLToPath } from 'node:url'
 import { SITE_ORIGIN } from '../src/data/pageMeta.js'
 import { LAST_UPDATED_ISO } from '../src/data/siteConfig.js'
 import { timelineEvents } from '../src/data/timeline.js'
+import { updates } from '../src/data/updates.js'
+import { sitemapXml } from '../src/lib/sitemap.js'
 
 const dist = join(resolve(dirname(fileURLToPath(import.meta.url)), '..'), 'dist')
 
-const ROUTES = [
-  ['/', '1.0', 'weekly'],
-  ['/project', '0.9', 'weekly'],
-  ['/timeline', '0.9', 'weekly'],
-  ['/records', '0.9', 'monthly'],
-  ['/records/t5', '0.9', 'weekly'],
-  ['/records/t5/ord-2024-0-37', '0.6', 'yearly'],
-  ['/records/t5/ord-2024-0-38', '0.6', 'yearly'],
-  ['/records/t5/ord-2025-0-05', '0.6', 'yearly'],
-  ['/records/t5/ord-2025-0-06', '0.6', 'yearly'],
-  ['/records/t5/ord-2025-0-21', '0.6', 'yearly'],
-  ['/map', '0.8', 'monthly'],
-  ['/figures', '0.8', 'weekly'],
-  ['/documents', '0.8', 'weekly'],
-  ['/questions', '0.7', 'monthly'],
-  ['/actions', '0.7', 'weekly'],
-  ['/press', '0.6', 'monthly'],
-  ['/updates', '0.6', 'weekly'],
-  ['/methodology', '0.5', 'monthly'],
-  ['/agreement', '0.8', 'monthly'],
-  ['/about', '0.5', 'yearly'],
-  ['/accessibility', '0.3', 'yearly'],
-  ['/privacy', '0.3', 'yearly'],
-]
-
-// The newest dated line in the Updates log (computed in siteConfig.js).
+// The newest dated line in the Updates log (computed in siteConfig.js). Used
+// for the feed; the sitemap dates each page on its own (src/lib/sitemap.js).
 const lastmod = LAST_UPDATED_ISO
 
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${ROUTES.map(([path, priority, changefreq]) => `  <url>
-    <loc>${SITE_ORIGIN}${path}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
-  </url>`).join('\n')}
-</urlset>`
+const sitemap = sitemapXml(SITE_ORIGIN, updates, LAST_UPDATED_ISO)
 
 const robots = `# Grayslake Data Center Tracker
 User-agent: *

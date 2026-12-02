@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import PageTitle from '../components/ui/PageTitle'
 import { pageMeta } from '../data/pageMeta'
 import FadeIn from '../components/ui/FadeIn'
@@ -119,6 +120,22 @@ const REVENUE_CLAIMS = [
     speaker: 'Pete Marin, T5 chief executive',
     side: 'developer',
     sourceKey: 'scannerLawsuit2026',
+  },
+]
+
+// The Mayor's newsletter columns (Nov and Dec 2026), quoted, not paraphrased.
+const VILLAGE_SHARE = [
+  {
+    figure: '50% of new campus revenue',
+    scope: 'The column says “the Village Board has allocated 50% of all new revenue from the data center campus directly to resident affordability relief,” with “up to approximately $2,000 per household annually if the campus is fully built.” The column gives no date of a Board vote.',
+    speaker: 'Mayor of Grayslake, November 2026 newsletter',
+    sourceKey: 'villageNewsletterNov2026',
+  },
+  {
+    figure: 'Up to $800,000',
+    scope: 'Connection fees from the campus in the coming fiscal year, projected for the Water and Sewer Capital Project Fund. One year, a projection.',
+    speaker: 'Mayor of Grayslake, December 2026 newsletter',
+    sourceKey: 'villageNewsletterDec2026',
   },
 ]
 
@@ -326,9 +343,24 @@ export default function Agreement() {
               </div>
 
               <p className="text-sm font-sans text-status-disputed border-l-[3px] border-status-disputed bg-status-disputed-soft pl-4 pr-4 py-2.5 mt-5 leading-relaxed">
-                These are allegations in a complaint, not findings. No defendant had answered at the
-                time of writing and no court has ruled on any count. Read it and judge for yourself,
-                which is the point of putting it here.
+                These are allegations in a complaint, not findings. No court has ruled on any count.
+                Read it and judge for yourself, which is the point of putting it here.
+              </p>
+
+              {/* Status line. The Village is a defendant, so its account of the
+                  hearing is attributed; this site has not seen the docket. */}
+              <p className="text-sm font-sans text-ink-700 leading-relaxed mt-4">
+                <span className="font-semibold text-ink-900">Where it stands.</span>{' '}
+                According to a Village statement, the court heard arguments on the Village&rsquo;s
+                motion to dismiss on November 6, 2026, and the judge said she will issue a written
+                ruling by December 30. This site has not seen the motion or the docket.
+                <SourceCitation sourceKey="villagePressRelease1106_2026" />{' '}
+                <Link
+                  to="/timeline?cat=legal"
+                  className="text-accent hover:text-accent-hover underline underline-offset-4 decoration-accent"
+                >
+                  Legal events on the timeline
+                </Link>
               </p>
             </div>
           </div>
@@ -432,6 +464,45 @@ export default function Agreement() {
             officials. None is independently verified. None can be verified until the Lake County
             Assessor values the campus, which has not happened. What any district receives also
             depends on its own levy.
+          </p>
+
+          {/* Kept out of the bar chart on purpose: these are per-household and
+              per-fund figures, not totals to taxing districts, and drawing them
+              on the same scale would compare unlike things. */}
+          <h3 className="text-xl font-display text-ink-900 tracking-tight mt-8 mb-2">
+            How the Mayor says the Village&rsquo;s share would be used
+          </h3>
+          <p className="text-sm font-sans text-ink-700 mb-4 max-w-prose leading-relaxed">
+            Two newer figures from the Mayor&rsquo;s newsletter column. They measure different things
+            from the claims above. The minutes of the Board&rsquo;s October 31, 2026 committee meeting
+            record the 50% share as a consensus &ldquo;to continue the planning in line with this
+            direction,&rdquo; with no motion or vote on it.
+            <SourceCitation sourceKey="villageMinutesCow1031_2026" />
+          </p>
+          <div className="divide-y divide-rule-strong border-y border-rule">
+            {VILLAGE_SHARE.map(c => (
+              <div key={c.figure} className="py-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-1">
+                  <p className="text-xl font-display text-ink-900 tracking-tight">{c.figure}</p>
+                  <span className={`text-2xs font-sans font-semibold uppercase tracking-wide ${SIDE.village.chip}`}>
+                    {SIDE.village.label}
+                  </span>
+                </div>
+                <p className="text-sm font-sans text-ink-700 leading-relaxed">{c.scope}</p>
+                <p className="text-sm font-sans text-ink-600 leading-relaxed mt-1">
+                  {c.speaker}
+                  <SourceCitation sourceKey={c.sourceKey} />
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="text-sm font-sans mt-4">
+            <Link
+              to="/timeline?cat=policy"
+              className="inline-flex items-center gap-2 text-accent hover:text-accent-hover underline underline-offset-4 decoration-accent min-h-[44px]"
+            >
+              See both on the timeline <span aria-hidden="true">→</span>
+            </Link>
           </p>
         </FadeIn>
 

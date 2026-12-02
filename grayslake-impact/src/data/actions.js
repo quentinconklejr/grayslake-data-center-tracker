@@ -144,10 +144,10 @@ export const actions = [
     actionType: "Legal Challenge",
     description:
       "Preservation of Community Well-being Collective LLC and nine residents of Grayslake, Mundelein and Round Lake Park filed a complaint for declaratory and injunctive relief against the Village of Grayslake, T5 Data Centers LLC and Alter Asset Management Company. Case No. 2026CH00000171, Chancery Division, file-stamped 6:29 PM. Four counts: ultra vires municipal action, substantive due process and procedural due process under the Illinois Constitution, and the Illinois Open Meetings Act. The complaint asks the court to declare the 2024\u20132025 approvals invalid, void the development agreement, and permanently bar further permits issued in reliance on them. These are allegations; no defendant had answered and no court had ruled.",
-    outcome: "Filed and pending. Initial status hearing set for October 30, 2026 at 9:00 a.m. in Lake County Courtroom 301. No ruling on any count.",
-    sourceIds: ["complaint2026", "scannerLawsuit2026"],
+    outcome: "Filed and pending. An initial status hearing was set for October 30, 2026 at 9:00 a.m. in Lake County Courtroom 301. According to a Village statement, the court heard arguments on the Village’s motion to dismiss on November 6, 2026, and the judge said she will issue a written ruling by December 30. This site had found no ruling on any count as of December 1, 2026.",
+    sourceIds: ["complaint2026", "scannerLawsuit2026", "villagePressRelease1106_2026"],
     status: "pending",
-    lastVerified: "Aug 24, 2026",
+    lastVerified: "Dec 1, 2026",
   },
   {
     id: "grayslake-special-session-canceled-2026",

@@ -6,6 +6,7 @@ import ParcelTable from '../components/map/ParcelTable'
 import { PARCELS_DATA } from '../data/parcels'
 import { FootnoteProvider, FootnoteList } from '../components/ui/FootnoteContext'
 import { LAST_UPDATED } from '../data/siteConfig'
+import SiteLocation from '../components/records/SiteLocation'
 
 export default function MapPage() {
   return (
@@ -27,6 +28,7 @@ export default function MapPage() {
           <p className="text-base font-sans text-ink-700 leading-relaxed">
             Interactive satellite map and searchable tax directory displaying the 57 recorded Lake County tax parcels associated with T5 Data Centers in Grayslake, Illinois.
           </p>
+          <SiteLocation className="text-base font-sans text-ink-700 leading-relaxed mt-3" />
           <p className="text-2xs font-mono text-ink-500 mt-3">
             Last updated {LAST_UPDATED}
           </p>

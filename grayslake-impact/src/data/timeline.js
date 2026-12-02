@@ -183,4 +183,51 @@ export const timelineEvents = [
     category: "policy",
     sourceKey: "scannerMoratorium2026",
   },
+  {
+    // Dated to the newsletter's posting. "Allocated" is the Mayor's word; no
+    // source gives the date of a Board action, so the title reports the column.
+    date: "2026-10-29",
+    title: "Mayor’s newsletter column says the Board has allocated half of new campus revenue to resident relief",
+    description:
+      "In her column in the Village’s November 2026 newsletter, Mayor Elizabeth Davies wrote that “the Village Board has allocated 50% of all new revenue from the data center campus directly to resident affordability relief.” She wrote that the Village is “finalizing the distribution mechanisms which may include direct payments, bill credits, or fee reductions,” and that “Current estimates indicate up to approximately $2,000 per household annually if the campus is fully built.” The column does not give the date of a Board vote. In the Board documents this site reviewed, the 50% share appears in the minutes of the October 31 committee meeting as a consensus to continue planning, not as a vote (see that entry). The $2,000 figure is the Village’s estimate.",
+    category: "policy",
+    sourceKey: "villageNewsletterNov2026",
+  },
+  {
+    // Official record, stated as fact. Scanned minutes: every quote below was
+    // checked against the page image, not taken from OCR text alone.
+    date: "2026-10-31",
+    title: "Board committee minutes record consensus to plan a 50% share for resident cost relief",
+    description:
+      "The minutes of the Village Board’s October 31, 2026 special Committee of the Whole meeting record that Mayor Davies suggested that the percentages of revenue to the Major Infrastructure and Project Reserve and the Resident Cost Control Fund “be switched increasing the percentage of the Resident Cost Control Fund to 50%,” and that “the consensus was to continue the planning in line with this direction.” The minutes record no motion or roll-call vote on the allocation. The same minutes record the Village Manager stating that the Water and Sewer Capital Project Fund “receives its revenues from developer connection fees” and that, “due to these two Cornerstone building permits, up to $800,000 in this fund is available for any 2027 water/sewer projects selected by the Board.”",
+    category: "policy",
+    sourceKey: "villageMinutesCow1031_2026",
+  },
+  {
+    // The Village is a defendant: everything here is its account, attributed.
+    date: "2026-11-06",
+    title: "Court hears the Village’s motion to dismiss; Village says a ruling is due by December 30",
+    description:
+      "According to a Village of Grayslake statement, “the Lake County Circuit Court heard arguments on the Village’s motion to dismiss the lawsuit challenging the approval of the data center campus,” and the judge said she “will take the arguments under advisement and will issue a written ruling by December 30th.” The Village, a defendant in Case No. 2026CH00000171, said: “We remain confident that the Village Board acted within its authority and followed every required step in approving the project.” This site has not seen the motion or the court docket, and had found no ruling as of December 1, 2026.",
+    category: "legal",
+    sourceKey: "villagePressRelease1106_2026",
+  },
+  {
+    // "Announces": the release is dated Nov 23 but does not say when the
+    // permit was issued.
+    date: "2026-11-23",
+    title: "Village announces building permit for the second facility",
+    description:
+      "The Village of Grayslake announced that it “has issued a building permit for the second facility at the T5 campus within the Cornerstone property along Peterson Road,” describing it as a “456,270-square-foot facility.” The release does not give the date the permit was issued, and the permit itself has not been published.",
+    category: "construction",
+    sourceKey: "villagePressRelease1123_2026",
+  },
+  {
+    date: "2026-11-25",
+    title: "Mayor’s newsletter column projects up to $800,000 in campus connection fees next fiscal year",
+    description:
+      "In her column in the Village’s December 2026 newsletter, Mayor Davies wrote that “Connection fees in the coming fiscal year from the Cornerstone data center campus are projected to generate up to $800,000 for our Water and Sewer Capital Project Fund, allowing the Board to dedicate these dollars toward needed water and infrastructure projects in the north area of town.” This is a projection for one fiscal year. The column does not give the fee schedule or say how the figure was calculated.",
+    category: "policy",
+    sourceKey: "villageNewsletterDec2026",
+  },
 ];

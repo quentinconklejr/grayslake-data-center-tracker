@@ -10,6 +10,65 @@
  */
 export const updates = [
   {
+    date: '2026-12-01',
+    kind: 'added',
+    title: 'Added to the timeline: October 31 committee minutes on the 50% share and connection fees',
+    description:
+      'A timeline entry dated October 31, 2026 quotes the minutes of the Village Board’s special Committee of the Whole meeting: a consensus to continue planning with 50% of the revenue split going to the Resident Cost Control Fund, with no motion or vote recorded, and the Village Manager’s statement that up to $800,000 from the two Cornerstone building permits is available in the Water and Sewer Capital Project Fund. The minutes are a scan; each quote was checked against the page image. The October 29 newsletter entry and the Deal page now point to these minutes.',
+    link: '/timeline',
+    linkLabel: 'See the timeline',
+    also: ['/agreement', '/documents'],
+  },
+  {
+    date: '2026-12-01',
+    kind: 'added',
+    title: 'Added: where the site is, in the ordinances’ words',
+    description:
+      'The Home and Map pages now give the location as the approving ordinances describe it: the Cornerstone Property “Generally Located Along Illinois Route 83 and Peterson Road,” the Phase 2 property “generally located west of Illinois Route 83 on Peterson Road,” and a legal description that follows the “EAST LINE OF ALLEGHANY ROAD,” each linked to the ordinance page it comes from.',
+    link: '/map',
+    linkLabel: 'See the map',
+    also: ['/'],
+  },
+  {
+    date: '2026-12-01',
+    kind: 'added',
+    title: 'Added: quick answers on the Questions page',
+    description:
+      'Short sourced answers to six common questions: where the site is, what Phase 1 is, how many buildings are approved, whether construction has started, the status of the lawsuit and the next court date. What no source confirms is marked “not confirmed as of Dec 1, 2026.”',
+    link: '/questions',
+    linkLabel: 'See the questions',
+  },
+  {
+    date: '2026-12-01',
+    kind: 'added',
+    title: 'Added to the timeline: the November 6 hearing on the Village’s motion to dismiss',
+    description:
+      'A timeline entry dated November 6, 2026 gives the Village’s statement that the court heard arguments on its motion to dismiss the lawsuit and that the judge will issue a written ruling by December 30. The Village is a defendant; the entry is attributed to it. The Deal page and the lawsuit line on the Actions page now carry the same status.',
+    link: '/timeline',
+    linkLabel: 'See the timeline',
+    also: ['/agreement', '/actions', '/documents'],
+  },
+  {
+    date: '2026-12-01',
+    kind: 'added',
+    title: 'Added to the timeline: Village announces a permit for the second facility',
+    description:
+      'A timeline entry dated November 23, 2026 cites the Village press release announcing a building permit for the second facility, which it describes as 456,270 square feet. The release does not say when the permit was issued.',
+    link: '/timeline',
+    linkLabel: 'See the timeline',
+    also: ['/documents'],
+  },
+  {
+    date: '2026-12-01',
+    kind: 'added',
+    title: 'Added: the Mayor’s newsletter statements on the Village’s share of campus revenue',
+    description:
+      'Two timeline entries, dated October 29 and November 25, 2026, quote the Mayor’s columns in the November and December Village newsletters: that the Board has allocated 50% of new campus revenue to resident affordability relief, estimated at up to about $2,000 per household a year at full build-out, and that campus connection fees are projected at up to $800,000 next fiscal year. Both are attributed to the Mayor. The Deal page lists them under the revenue claims.',
+    link: '/agreement#revenue-claims',
+    linkLabel: 'See the Deal page',
+    also: ['/timeline', '/documents'],
+  },
+  {
     date: '2026-10-06',
     kind: 'corrected',
     title: 'Capitol News Illinois article dated May 9, 2026',

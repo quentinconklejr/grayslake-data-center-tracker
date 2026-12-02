@@ -213,6 +213,31 @@ export const sourceTiers = {
     "tier": 1,
     "registryId": "tracker-mirror",
     "label": "Tier 1 · public record"
+  },
+  "villageNewsletterNov2026": {
+    "tier": 1,
+    "registryId": "village-grayslake-statements",
+    "label": "Tier 1 · party statement"
+  },
+  "villagePressRelease1106_2026": {
+    "tier": 1,
+    "registryId": "village-grayslake-statements",
+    "label": "Tier 1 · party statement"
+  },
+  "villagePressRelease1123_2026": {
+    "tier": 1,
+    "registryId": "village-grayslake-statements",
+    "label": "Tier 1 · party statement"
+  },
+  "villageMinutesCow1031_2026": {
+    "tier": 1,
+    "registryId": "village-grayslake",
+    "label": "Tier 1 · public record"
+  },
+  "villageNewsletterDec2026": {
+    "tier": 1,
+    "registryId": "village-grayslake-statements",
+    "label": "Tier 1 · party statement"
   }
 }
 
