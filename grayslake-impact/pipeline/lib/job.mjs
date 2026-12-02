@@ -58,6 +58,29 @@ export async function isOnline(urls, fetchImpl = fetch) {
   return false
 }
 
+/** Runs an item may fail on because the model did not answer before it is given up on. */
+export const MODEL_RETRIES = 3
+
+/**
+ * The catch-up notice: when the last completed run is more than
+ * job.catch_up_notice_after_hours ago (default 2; the job runs every 30
+ * minutes), say when the gap started and ended. Before this the only alert
+ * came after 48 hours and gave an hour count, so a 9.5-day outage
+ * (2026-11-20 to 2026-11-30) was reported as "228 hours" with no dates.
+ * Times are shown in job.time_zone (default America/Chicago) and as ISO.
+ */
+export function catchUpNotice(lastSuccessAt, now, jcfg = {}) {
+  if (!lastSuccessAt) return null
+  const start = new Date(lastSuccessAt)
+  const hours = (now.getTime() - start.getTime()) / 3_600_000
+  const after = jcfg.catch_up_notice_after_hours ?? jcfg.health_alert_after_hours ?? 2
+  if (!(hours > after)) return null
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: jcfg.time_zone ?? 'America/Chicago', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })
+  const span = hours >= 48 ? `${(hours / 24).toFixed(1)} days` : `${hours.toFixed(1)} hours`
+  const text = `catch-up: no completed run from ${fmt.format(start)} to ${fmt.format(now)} (${span}; machine asleep or offline?). Catching up now.`
+  return { text, start: start.toISOString(), end: now.toISOString(), hours: Math.round(hours * 10) / 10 }
+}
+
 /**
  * deps: { cfg, store, registry, sources, timelineEvents, actions, rubric, gcfg, provider,
  *         triage, flagCtx, http, wayback, fetchers (by name), notifier,
@@ -78,10 +101,8 @@ export async function runJob(deps) {
 
   try {
     const state = store.readJson('state/job.json') ?? { fetchers: {}, runs: [] }
-    if (state.lastSuccessAt) {
-      const hours = (now.getTime() - Date.parse(state.lastSuccessAt)) / 3_600_000
-      if (hours >= (jcfg.health_alert_after_hours ?? 48)) report.alerts.push(`no completed run for ${Math.round(hours)} hours (machine asleep or offline?); catching up now`)
-    }
+    const gap = catchUpNotice(state.lastSuccessAt, now, jcfg)
+    if (gap) { report.alerts.push(gap.text); report.catchUp = gap }
 
     if (!(await isOnline(jcfg.connectivity_check ?? [], deps.fetchImpl))) {
       state.lastOfflineAt = now.toISOString()
@@ -117,7 +138,21 @@ export async function runJob(deps) {
       })
       report.stageC = writeStageC(store, `shadow/stage-c/${runId}`, runId, result, { model: deps.provider.model })
       delete report.stageC.filteredItems
-      for (const it of pending) { const fresh = store.readJson(it._path); fresh.stageC = { runId }; store.writeJson(it._path, fresh) }
+      // An item the model could not read stays pending and is retried next
+      // run; after MODEL_RETRIES failed runs it is given up on, by name.
+      const failed = new Map((result.modelFailed ?? []).map(m => [m.id, m]))
+      const gaveUp = []
+      for (const it of pending) {
+        const fresh = store.readJson(it._path)
+        const mf = failed.get(fresh.id)
+        if (mf) {
+          fresh.modelFailures = (fresh.modelFailures ?? 0) + 1
+          if (fresh.modelFailures >= MODEL_RETRIES) { fresh.stageC = { runId, gaveUp: `the model did not answer on ${fresh.modelFailures} runs: ${mf.error}` }; gaveUp.push(fresh) }
+        } else fresh.stageC = { runId }
+        store.writeJson(it._path, fresh)
+      }
+      if (failed.size) report.alerts.push(`the model did not answer for ${failed.size} item(s) (${[...failed.values()][0].error}); left pending, retried next run`)
+      for (const g of gaveUp) report.alerts.push(`gave up on ${g.title} (${g.url}) after ${g.modelFailures} runs: the model did not answer; read it by hand`)
       drafts = result.drafts
     }
 

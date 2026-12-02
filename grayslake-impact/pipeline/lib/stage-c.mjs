@@ -152,6 +152,18 @@ export async function processItems(inputs, ctx) {
     }
     for (const ch of chunks) {
       const r = await extractChunk(provider, meta, ch, chunks.length, item.id)
+      // The model did not answer at all (down, restarting, failed to load):
+      // not a verdict on the document. The November 2026 newsletter was
+      // recorded as "0 claims" this way on 2026-10-30 ("provider error: fetch
+      // failed") and never read again. Now the item is not drafted from what
+      // was read and stays pending (modelFailed), so the job retries it.
+      // (Ported from pipeline/fail-loud, ede6604.)
+      if (!r.ok && r.errors.length && r.errors.every(e => e.startsWith('provider error:'))) {
+        item.providerErrors = (item.providerErrors ?? 0) + 1
+        item.providerError ??= r.errors[0].replace(/^provider error: /, '').split('\n')[0].slice(0, 200)
+        log.warn(`${item.id} chunk ${ch.index + 1}: the model did not answer: ${item.providerError}`)
+        continue
+      }
       if (!r.ok) { item.schemaFailures++; log.warn(`${item.id} chunk ${ch.index + 1}: schema failure after retry: ${r.errors.slice(0, 2).join('; ')}`); continue }
       item.docInfo ??= r.data.document
       const src = prepareSource(ch.text, gcfg)
@@ -169,9 +181,14 @@ export async function processItems(inputs, ctx) {
     item.docOrigin = item.docInfo?.origin ?? 'unclear'
   }
 
-  for (const item of work) {
+  // Items the model failed on are left out from here on: no corroboration,
+  // no draft, no queue entries. They are retried whole on a later run.
+  const modelFailed = work.filter(i => i.providerErrors)
+  const read = work.filter(i => !i.providerErrors)
+
+  for (const item of read) {
     for (const c of item.passingClaims) {
-      const by = corroboratingItems(c, item, work)
+      const by = corroboratingItems(c, item, read)
       const d = decide(rubric, signalsFor(c, item, true, by.length))
       Object.assign(c, { outcome: d.outcome, rule: d.rule, labels: [d.label, ...d.flags].filter(Boolean), corroboration: by.length, corroboratedBy: by })
     }
@@ -184,7 +201,7 @@ export async function processItems(inputs, ctx) {
   const dctx = { provider, examples, sources, cited, blockedTerms: cfg.editorial?.blocked_terms ?? [], labeledTerms: cfg.editorial?.labeled_terms ?? [], today, canonUrl: canonicalUrl, privacy }
   const drafts = [], queued = [], leads = [], leadNotes = [], covered = [], billNotes = []
   const billActions = cfg.triage?.significant_bill_actions ? new RegExp(cfg.triage.significant_bill_actions, 'i') : null
-  for (const item of work) {
+  for (const item of read) {
     // D-5: a Tier 2 article stays queue-only, with a lead note for the owner.
     if (item.registryTier === 2) leadNotes.push(leadNote(item, item.passingClaims))
     // A Tier 3 item is never cited alone (rubric tiers.3). A corroborated
@@ -249,7 +266,10 @@ export async function processItems(inputs, ctx) {
   covered.push(...twinBillNotes(billNotes, timelineEvents, actions))
   // One entry, one PR: ready changes to the same existing entry become one draft.
   const combined = await combineAmendments(drafts, { gcfg, today, maxClaims: MAX_CLAIMS_PER_DRAFT })
-  return { filtered, humanReview, work, drafts: combined, dropped, queued, leads, leadNotes, covered }
+  return {
+    filtered, humanReview, work: read, drafts: combined, dropped, queued, leads, leadNotes, covered,
+    modelFailed: modelFailed.map(i => ({ id: i.id, title: i.title, url: i.url, chunksFailed: i.providerErrors, chunks: i.chunks, error: i.providerError })),
+  }
 }
 
 // --- bills ------------------------------------------------------------------------------
@@ -327,7 +347,7 @@ export function draftMarkdown(d, i) {
 
 /** Writes drafts, summary, dropped claims, queue and leads to the private store. */
 export function writeStageC(store, base, runId, result, extra = {}) {
-  const { filtered, humanReview, work, drafts, dropped, queued, leads, leadNotes = [], covered = [] } = result
+  const { filtered, humanReview, work, drafts, dropped, queued, leads, leadNotes = [], covered = [], modelFailed = [] } = result
   for (const n of leadNotes) store.appendJsonl('shadow/leads/tier2-lead-notes.jsonl', { runId, ...n })
   if (leadNotes.length) store.writeText(`${base}/tier2-lead-notes.md`, `# Tier 2 lead notes, ${runId}\n\nQueue-only (D-5). Confirm against the Tier 1 source before anything is drafted.\n\n${leadNotesMarkdown(leadNotes)}\n`)
   for (const r of dropped) store.appendJsonl('logs/dropped-claims.jsonl', r)
@@ -342,9 +362,9 @@ export function writeStageC(store, base, runId, result, extra = {}) {
   const passed = work.reduce((s, i) => s + i.claims.length, 0)
   const summary = {
     runId, ...extra,
-    inputs: new Set([...work, ...filtered, ...humanReview].map(x => x.id)).size,
+    inputs: new Set([...work, ...filtered, ...humanReview, ...modelFailed].map(x => x.id)).size,
     filtered: { total: filtered.length, byReason: reasons },
-    humanReview, extracted: work.length,
+    humanReview, extracted: work.length, modelFailed,
     claims: { extracted: passed + dropped.length, passedGuard: passed, dropped: dropped.length, guardPassRate: passed + dropped.length ? passed / (passed + dropped.length) : null, relabeled: work.reduce((s, i) => s + i.passingClaims.filter(c => c.relabeled).length, 0) },
     outcomes: Object.fromEntries([...new Set(work.flatMap(i => i.passingClaims.map(c => c.outcome)))].map(o => [o, work.reduce((s, i) => s + i.passingClaims.filter(c => c.outcome === o).length, 0)])),
     drafts: drafts.map(d => ({ item: d.itemId, origin: d.origin, title: d.entry?.title ?? d.heldProse?.title ?? null, tier: d.tier, effectiveTier: d.effectiveTier, party: d.party?.kind ?? null, guard: d.guard, status: d.status, ...(d.dateReview ? { dateReview: d.dateReview } : {}), existing: d.existing.length, flags: d.flags.length, alreadyCovered: Boolean(d.alreadyCovered) })),

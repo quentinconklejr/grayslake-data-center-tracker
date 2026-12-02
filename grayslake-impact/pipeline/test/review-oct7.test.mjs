@@ -212,7 +212,10 @@ test('page date: News Flash "Posted on" wins over the feed; Related News dates a
   assert.equal(pagePostedDate({ text: 'Bob Lichter presents a history of Pirsch Fire Trucks.\nGrayslake Heritage Center & Museum\nPosted on October 06, 2026' }), '2026-10-06')
   assert.equal(pagePostedDate({ text: 'Related News\nPosted on May 05, 2026' }), null, 'only a Related News date: none of the page\'s own')
   assert.equal(pagePostedDate({ text: 'A PDF newsletter', meta: { published: '2026-09-29T10:00:00-05:00' } }), '2026-09-29')
-  assert.equal(newsflash.pageDate, pagePostedDate)
+  // News Flash dates a page the same way, except that a press release
+  // followed from a stub post takes the post's "Posted on" date (Dec 2026).
+  assert.equal(newsflash.pageDate({ text: lincoln }), pagePostedDate({ text: lincoln }))
+  assert.equal(newsflash.pageDate({ text: 'PRESS RELEASE', followedFrom: { postedDate: '2026-11-06' } }), '2026-11-06')
 })
 
 function tempStore() {
