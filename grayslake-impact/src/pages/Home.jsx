@@ -195,11 +195,23 @@ export default function Home() {
 
         {/* Five boxed figures on wide screens, three then two on tablets,
             two per row on phones. Every note string is passed through
-            unchanged from SECONDARY_STATS. */}
+            unchanged from SECONDARY_STATS.
+
+            From sm up the columns are sized to their content (auto
+            tracks), not split equally: "Secured from ComEd, per T5 CEO"
+            needs about 211px on one line, more than a fifth of the row
+            leaves it, while the other captions need less. Auto tracks give
+            it that room and only wrap when the screen is too narrow for
+            every caption on one line. auto-rows-fr keeps every card the
+            same height across rows, so a caption that does wrap (always
+            on phones) never makes one card look short; captions start on
+            the same line in every card because every value is one line.
+            min-w-0 stops a long caption pushing the grid wider than the
+            page. */}
         <section aria-label="Project figures">
-          <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+          <dl className="grid grid-cols-2 sm:grid-cols-[repeat(3,auto)] lg:grid-cols-[repeat(5,auto)] auto-rows-fr gap-3 sm:gap-4">
             {SECONDARY_STATS.map(({ label, numValue, suffix = '', value, note }) => (
-              <div key={label} className={CARD}>
+              <div key={label} className={`${CARD} min-w-0`}>
                 <dt className={CARD_LABEL}>
                   {label}
                 </dt>
